@@ -1,0 +1,36 @@
+# Official iOS SDK for [Stream Chat](https://getstream.io/chat/)
+
+⚓️ [Official API Docs](https://getstream.io/chat/docs/)
+
+🔗 [SDK Reference](https://getstream.github.io/stream-chat-swift/ui/)
+
+🔗 [Low level core API Reference](https://getstream.github.io/stream-chat-swift/core/)
+
+🚀 [Getting started with the iOS Swift Chat tutorial](https://getstream.io/chat/ios-chat/tutorial/)
+
+## Getting started
+* Installation
+* Quick start
+
+## Core
+* Client setup
+* User setup
+* Channel
+  * Invites
+* Message
+  * Attachments
+  * Read state
+  * Mute/unmute
+  * Flag/unflag
+  * Reactions
+* Extra Data in channels, messages and attachments
+* Commands
+* Replies
+* Notifications
+* Presenters
+
+## UI Components
+* Channel List
+* Chat
+* Composer Control
+* Styles
