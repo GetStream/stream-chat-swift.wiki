@@ -93,21 +93,3 @@ channel.send(message: message)
     })
     .disposed(by: disposeBag)
 ```
-
-Or if you need to attach several extra data objects of the same type:
-```swift
-ExtraData.decodableTypes = [.message(Product.self)]
-
-let iPhoneXs = Product(id: "iPhoneXs")
-let iPhoneXsMax = Product(id: "iPhoneXsMax")
-let message = Message(text: "Select from this list", extraData: [iPhoneXs, iPhoneXsMax])
-
-// Send a new message.
-channel.send(message: message)
-    .subscribe(onNext: { response in 
-        if let products = response.message.extraData?.data as? [Product] {
-            // Show products
-        }
-    })
-    .disposed(by: disposeBag)
-```
