@@ -9,7 +9,7 @@
 🚀 [Getting started with the iOS Swift Chat tutorial](https://getstream.io/chat/ios-chat/tutorial/)
 
 ## Getting started
-* Installation
+* [Installation](https://github.com/GetStream/stream-chat-swift/wiki/Installation)
 * Quick start
 
 ## Core
