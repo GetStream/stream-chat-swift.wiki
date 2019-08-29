@@ -3,7 +3,7 @@ Stream Chat SDK consists of two frameworks: `StreamChat` and `StreamChatCore`
 - `StreamChat` — the full SDK library with all UI components. Styling and deep customizations are all supported out of the box.
 - `StreamChatCore` — low-level library to use Stream Chat APIs. It includes models, presenters, notification manager and HTTP interface.
 
-# CocoaPods
+## CocoaPods
 
 To integrate StreamChat into your Xcode project using CocoaPods, add this entry in your `Podfile`:
 
@@ -31,7 +31,7 @@ import StreamChat
 import StreamChatCore
 ```
 
-# Carthage
+## Carthage
 
 To integrate Stream Chat into your Xcode project using Carthage, specify it in your `Cartfile`:
 
