@@ -23,7 +23,7 @@
   * Mute/unmute
   * Flag/unflag
   * Reactions
-* Extra Data in channels, messages and attachments
+* [Extra Data in Channels, Messages and Attachments](https://github.com/GetStream/stream-chat-swift/wiki/Extra-Data-in-Channels,-Messages-and-Attachments)
 * Commands
 * Replies
 * Notifications
