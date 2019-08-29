@@ -1,3 +1,11 @@
+
+[![Language: Swift 5.0](https://img.shields.io/badge/Swift-5.0-orange.svg)](https://swift.org)
+![StreamChatCore](https://img.shields.io/badge/Framework-StreamChatCore-blue)
+![Cocoapods](https://img.shields.io/cocoapods/v/StreamChatCore.svg)
+![StreamChat](https://img.shields.io/badge/Framework-StreamChat-blue)
+![Cocoapods](https://img.shields.io/cocoapods/v/StreamChat.svg)
+[![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/Carthage/Carthage)
+
 Stream Chat SDK consists of two frameworks: `StreamChat` and `StreamChatCore`
 
 - `StreamChat` — the full SDK library with all UI components. Styling and deep customizations are all supported out of the box.
