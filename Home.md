@@ -23,7 +23,7 @@
   * Mute/unmute
   * Flag/unflag
   * Reactions
-* [Custom data in Channels, Messages and Attachments](https://github.com/GetStream/stream-chat-swift/wiki/Extra-Data-in-Channels,-Messages-and-Attachments)
+* [Custom Data in Channels, Messages and Attachments](https://github.com/GetStream/stream-chat-swift/wiki/Custom-Data-in-Channels,-Messages-and-Attachments)
 * Commands
 * Replies
 * Notifications
