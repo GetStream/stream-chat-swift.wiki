@@ -1,6 +1,6 @@
 # Official iOS SDK for [Stream Chat](https://getstream.io/chat/)
 
-![](https://github.com/GetStream/stream-chat-swift/raw/master/docs/images/chat_preview.png)
+![Stream Chat](https://github.com/GetStream/stream-chat-swift/raw/master/docs/images/chat_preview.png)
 
 ⚓️ [Official API Docs](https://getstream.io/chat/docs/)
 
