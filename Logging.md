@@ -41,3 +41,11 @@ Client.config = .init(apiKey: "<#STREAM_API_KEY#>",
 ```swift
 Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .requestsInfo)
 ```
+
+## Custom log function
+You can replace the logging function with a custom one instead of print to the console.
+```swift
+ClientLogger.logger = { icon, dateTime, message in
+    CustomLogger.log("\(icon) [\(dateTime)] \(message)")
+}
+```
