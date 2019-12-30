@@ -34,7 +34,8 @@ Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .error)
 ```
 * Full websocket events (with JSON's) and debug requests logs:
 ```swift 
-Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: [.requests, .webSocketInfo])
+Client.config = .init(apiKey: "<#STREAM_API_KEY#>",
+                      logOptions: [.requests, .webSocketInfo])
 ```
 * Only requests logs with JSON's:
 ```swift
