@@ -28,7 +28,7 @@ Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .info)
 ```
 > ⚠️ Using `.info` and `.debug` levels for production builds are not recommended.
 
-More info about logging you can find [here](https://github.com/GetStream/stream-chat-swift/wiki/Logging). 
+> ℹ️ More info about logging you can find [here](https://github.com/GetStream/stream-chat-swift/wiki/Logging). 
 
 ### 2. You can specify a custom Stream `BaseURL`
 ```swift 
