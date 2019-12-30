@@ -12,7 +12,7 @@
 
 ## Getting started
 * [Installation](https://github.com/GetStream/stream-chat-swift/wiki/Installation)
-* Quick start
+* [Quick start](https://github.com/GetStream/stream-chat-swift/wiki/Quick-start)
 
 ## Core
 * [Client setup](https://github.com/GetStream/stream-chat-swift/wiki/Client-setup)
