@@ -1,6 +1,6 @@
 By default logs are disabled. 
 
-You can enable it for requests and/or web socket events with different log levels (`.error`, `.debug`, .`info`).
+You can enable it for requests and/or websocket events with different log levels (`.error`, `.debug`, .`info`).
 ```swift 
 Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .info)
 ```
@@ -11,7 +11,7 @@ Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .info)
 - 🐴 for REST requests:
   - `.requestsError` — _errors only_
   - `.requests` — _for debugging_
-  - `.requestsInfo` — _all logs_
+  - `.requestsInfo` — _all logs with JSON's_
 - 🦄 for web socket events: 
   - `.webSocketError`
   - `.webSocket`
@@ -26,3 +26,17 @@ Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .info)
 - for all error logs: `.error`
 - for all debugging logs: `.debug`
 - full logs: `.info`
+
+### Examples:
+* Only errors:
+```swift 
+Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .error)
+```
+* Full websocket events (with JSON's) and debug requests logs:
+```swift 
+Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: [.requests, .webSocketInfo])
+```
+* Only requests logs with JSON's:
+```swift
+Client.config = .init(apiKey: "<#STREAM_API_KEY#>", logOptions: .requestsInfo)
+```
