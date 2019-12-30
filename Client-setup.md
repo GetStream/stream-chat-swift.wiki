@@ -17,7 +17,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 > ℹ️ How to setup a user you can find [here](https://github.com/GetStream/stream-chat-swift/wiki/User-setup).
 
-## Additional parameters
+## Additional Parameters
 
 ### 1. Enable logs
 By default logs are disabled. 
