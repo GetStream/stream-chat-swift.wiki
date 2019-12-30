@@ -16,12 +16,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }  
 ```
+> ℹ️ More info about `Client` setup you can find [here](https://github.com/GetStream/stream-chat-swift/wiki/Client-setup).
+
+> ℹ️ More info about `User` setup you can find [here](https://github.com/GetStream/stream-chat-swift/wiki/User-setup).
 
 ## Channels
 
 You can use `ChannelsViewController` with Storyboards or in code.
 
-### 1. Using a Storyboard.
+### 1. Using a Storyboard
 
 Change your `ViewController` custom class in your Storyboard to `ChannelsViewController`. Wrap your `ViewController` with `UINavigationController` for easier navigation to a screen with messages of a selected channel.
 
