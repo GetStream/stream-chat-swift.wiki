@@ -15,8 +15,9 @@
 * Quick start
 
 ## Core
-* Client setup
-* User setup
+* [Client setup](https://github.com/GetStream/stream-chat-swift/wiki/Client-setup)
+* [User setup](https://github.com/GetStream/stream-chat-swift/wiki/User-setup)
+* [Logging](https://github.com/GetStream/stream-chat-swift/wiki/Logging)
 * Channel
   * Invites
 * Message
