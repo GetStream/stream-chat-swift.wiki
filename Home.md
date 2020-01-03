@@ -34,6 +34,6 @@
 
 ## UI Components
 * Channels
-* Messages
+* [Messages](https://github.com/GetStream/stream-chat-swift/wiki/Messages)
 * Composer Control
 * Styles
