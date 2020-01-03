@@ -33,7 +33,7 @@
 * Presenters
 
 ## UI Components
-* Channel List
-* Chat
+* Channels
+* Messages
 * Composer Control
 * Styles
