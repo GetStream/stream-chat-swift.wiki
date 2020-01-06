@@ -36,4 +36,4 @@
 * Channels
 * [Messages](https://github.com/GetStream/stream-chat-swift/wiki/Messages)
 * Composer Control
-* Styles
+* [Styles](https://github.com/GetStream/stream-chat-swift/wiki/Styles)
