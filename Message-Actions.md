@@ -40,6 +40,6 @@ class MyChatViewController: ChatViewController {
 ```
 #### Method
 You can override long-press action with this method of `ChatViewController`:
-```
+```swift
 open func showActions(from cell: UITableViewCell, for message: Message, locationInView: CGPoint)
 ```
