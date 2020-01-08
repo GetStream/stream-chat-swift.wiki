@@ -26,7 +26,7 @@
   * Mute/unmute
   * Flag/unflag
   * Reactions
-  * [Message Actions](https://github.com/GetStream/stream-chat-swift/wiki/Message-Actions)
+  * [Actions](https://github.com/GetStream/stream-chat-swift/wiki/Message-Actions)
 * [Custom Data in Channels, Messages and Attachments](https://github.com/GetStream/stream-chat-swift/wiki/Custom-Data-in-Channels,-Messages-and-Attachments)
 * Commands
 * Replies
