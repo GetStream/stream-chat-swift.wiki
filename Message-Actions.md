@@ -14,6 +14,7 @@ Messages have actions. They will appear if a user will long press on a message.
 
 ### Customization
 
+#### Properties
 `ChatViewController` has `messageActions` and `defaultMessageActions` properties.
 
 You can customize a list of message actions:
@@ -36,4 +37,9 @@ class MyChatViewController: ChatViewController {
         messageActions = [.reactions, .copy]
     }
 }
+```
+#### Method
+You can override long-press action with this method of `ChatViewController`:
+```
+open func showActions(from cell: UITableViewCell, for message: Message, locationInView: CGPoint)
 ```
