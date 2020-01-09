@@ -30,7 +30,7 @@
 * [Custom Data in Channels, Messages and Attachments](https://github.com/GetStream/stream-chat-swift/wiki/Custom-Data-in-Channels,-Messages-and-Attachments)
 * Commands
 * Replies
-* Notifications
+* [Push Notifications](https://github.com/GetStream/stream-chat-swift/wiki/Push-Notifications)
 * Presenters
 
 ## UI Components
