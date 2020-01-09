@@ -38,7 +38,7 @@ Notifications.askForPermissions()
 
 ### Regular Launch
 
-On each time when your app is launch and a user passed an onboarding you call this:
+On each time when your app is started and a user passed an onboarding you call this:
 
 ```swift
 Notifications.askForPermissionsIfNeeded()
