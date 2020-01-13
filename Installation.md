@@ -1,4 +1,3 @@
-
 [![Language: Swift 5.0](https://img.shields.io/badge/Swift-5.0-orange.svg)](https://swift.org)
 ![StreamChatCore](https://img.shields.io/badge/Framework-StreamChatCore-blue)
 ![Cocoapods](https://img.shields.io/cocoapods/v/StreamChatCore.svg)
@@ -9,7 +8,7 @@
 Stream Chat SDK consists of two frameworks: `StreamChat` and `StreamChatCore`
 
 - `StreamChat` — the full SDK library with all UI components. Styling and deep customizations are all supported out of the box.
-- `StreamChatCore` — low-level library to use Stream Chat APIs. It includes models, presenters, notification manager and HTTP interface.
+- `StreamChatCore` — low-level library to use Stream Chat APIs. It includes models, presenters, notification manager, and HTTP interface.
 
 ## CocoaPods
 
