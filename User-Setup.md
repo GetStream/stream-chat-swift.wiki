@@ -1,4 +1,4 @@
-Tokens are used to authenticate the user. Typically, you send this token from your backend to the client-side when a user registers or logs in. You can generate tokens server side.
+Tokens are used to authenticate the user. Typically, you send this token from your backend to the client when a user registers or logs in. You generate tokens on your server.
 
 ## Basic Setup
 
@@ -11,7 +11,7 @@ Client.shared.set(user: user, token: "<#Token#>")
 
 ## Token Provider (Recommended)
 
-The Token Provider method will call your token service to get a token and finish user setup. You need to setup a callback with a `tokenProvider` function that needs to call when you get the token.
+The Token Provider method will call your token service to get a token and finish user setup. You need to setup a callback with a `tokenProvider` function that you need to call when you get the token.
 
 ```swift
 // Logged in user.
@@ -26,15 +26,18 @@ Client.shared.set(user: user) { tokenProvider in
 }
 ```
 
-### Expired Token
+### Expiring Tokens
 
-By default, user tokens are valid indefinitely. Use **Token Provider** method to setup a user with an expiring token. Token Provider will call your token service automatically to refresh it when the user token will be expired and resume all needed requests.
+By default, user tokens are valid indefinitely. Use **Token Provider** method to setup a user with an expiring token. Token Provider will call your token service automatically to refresh it when the user token is expired and resume all queued requests with refreshed token.
 
 ## Development Token
 
 For development applications, it is possible to disable token authentication and use client-side generated tokens. 
 
-> ⚠️ Disabling auth checks is not suitable for a production application and should only be done for proofs-of-concept and applications in the early development stage. 
+***
+⚠️ Disabling auth checks is not suitable for a production application and should only be done for proofs-of-concept and applications in the early development stage. 
+***
+
 
 To enable development tokens, you need to change your application configuration in our Dashboard.
 
