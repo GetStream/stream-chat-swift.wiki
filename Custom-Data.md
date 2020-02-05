@@ -1,7 +1,11 @@
-You can add an extra data to channels, messages or attachments.
+You can add extra data to users, channels, messages or attachments.
 
 1. You need to create a `Codable` type for your extra data. For example:
 ```swift
+struct UserDetails: Codable {
+    let email: String
+}
+
 struct ChannelInfo: Codable {
     let info: String
 }
@@ -17,14 +21,21 @@ struct Product: Codable {
 
 2. Register once your extra data types for the decoding. For example:
 ```swift
-ExtraData.decodableTypes = [.channel(ChannelInfo.self), 
+ExtraData.decodableTypes = [.user(UserDetails.self),
+                            .channel(ChannelInfo.self), 
                             .message(Action.self), 
                             .attachment(Product.self)]
 ```
 
-3. Add extra data:
+3. Add extra data for the user:
 ```swift
-// Some extra data.
+let details = UserDetails(email: "john@example.com")
+let user = User(id: "john-doe", name: "John Doe", extraData: details)
+Client.shared.set(user: user, token: <#Token#>)
+```
+
+4. Add extra data for channel, message and attachment:
+```
 let channelInfo = ChannelInfo(info: "Here you can buy our products")
 let messageAction = Action(title: "Buy")
 let product = Product(id: "iPhoneXsMax")
@@ -43,7 +54,7 @@ let attachment = Attachment(type: .link,
 let message = Message(text: "Do you want to buy it now?", attachments: [attachment], extraData: messageAction)
 ```
 
-4. Get a parsed extra data in response or from web socket events. For example:
+5. Get a parsed extra data in response or from web socket events. For example:
 ```swift
 // Create a channel.
 channel.query(pagination: .limit(1))
@@ -68,7 +79,7 @@ channel.send(message: message)
 
 ### Multiple extra data types
 
-If you need to use different types for channels, messages or attachments you need to wrap it in some container `Codable` type. For example:
+If you need to use different extra data types you can wrap it in some container `Codable` type. For example:
 
 ```swift
 enum MessageExtraData: Codable {
