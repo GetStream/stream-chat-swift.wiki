@@ -35,7 +35,7 @@ Client.shared.set(user: user, token: <#Token#>)
 ```
 
 4. Add extra data for channel, message and attachment:
-```
+```swift
 let channelInfo = ChannelInfo(info: "Here you can buy our products")
 let messageAction = Action(title: "Buy")
 let product = Product(id: "iPhoneXsMax")
@@ -69,6 +69,8 @@ channel.query(pagination: .limit(1))
 // Send a new message.
 channel.send(message: message)
     .subscribe(onNext: { response in 
+        // The user of the message will have an `ExtraData` object with a data of `UserDetails`.
+        print(response.message.user.extraData?.data as? UserDetails)
         // The message will have an `ExtraData` object with a data of `Action`.
         print(response.message.extraData?.data as? Action)
         // The message attachment will have an `ExtraData` object with a data of `Product`.
