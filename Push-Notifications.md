@@ -33,7 +33,7 @@ Usually, apps have an onboarding to prepare users for permissions, because if he
 
 When a user is ready to setup permissions you can call:
 ```swift
-Notifications.askForPermissions()
+Notifications.shared.askForPermissions()
 ```
 
 ### Regular Launch
@@ -41,7 +41,7 @@ Notifications.askForPermissions()
 On each time when your app is started and a user passed an onboarding you call this:
 
 ```swift
-Notifications.askForPermissionsIfNeeded()
+Notifications.shared.askForPermissionsIfNeeded()
 ```
 
 > ⚠️ If a user changed notifications permissions in Settings you need to call `askForPermissionsIfNeeded()` again.
