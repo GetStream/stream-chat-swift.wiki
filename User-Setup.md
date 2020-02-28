@@ -62,3 +62,31 @@ If a user is not logged in, you can call the setAnonymousUser method. While you�
 ```swift
 Client.shared.setAnonymousUser()
 ```
+
+## Creating Users
+
+---
+#### ⚠️ This is not recommended to be used in client, let alone production. ⚠️
+---
+
+You might want to have a quick way of creating user tokens during development, and may not want to use stream js backend components or stream-cli. In that case, you can use this code snippet to create user tokens.
+
+In your `Podfile`:
+```
+pod 'SwiftJWT'
+```
+wherever you'd like to generate tokens:
+```swift
+import SwiftJWT
+private func generateUserToken(for userId: String, from apiSecret: String) throws -> String {
+    let header = Header()
+    let claims = StreamClaims(user_id: userId)
+    var jwt = JWT(header: header, claims: claims)
+    guard let secretData = apiSecret.data(using: .utf8) else {
+        throw NSError(domain: "jwtTokenError", code: -1, userInfo: nil)
+    }
+    let jwtSigner = JWTSigner.hs256(key: secretData)
+    return try jwt.sign(using: jwtSigner).string
+}
+```
+Then you can use `Client.shared.set(user:token:)` function, and your user will be generated automatically on stream backend. The `User` you're passing to `set(user:token)` should have the same ID as the generated JWT token.
