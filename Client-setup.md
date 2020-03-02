@@ -20,7 +20,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ## Connecting & Disconnecting
 If you use our UI components, they handle the connection internally. They use lazy connection, so they'll only connect when you use them & they'll disconnect when they're disposed. You don't need to handle connection manually.
 
-If you choose to use our Core SDK only, you'll need to manually connect & disconnect with:
+If you only use our Core SDK (`StreamChatCore`) it also handles it's connection internally, you don't need to connect or disconnect.
+
+_[2.0 only]_ If you choose to use our Low-Level Client SDK (`StreamChatClient`) only, you'll need to manually connect & disconnect with:
 ```swift
 Client.shared.connect()
 ```
