@@ -15,7 +15,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }  
 ```
 
-> ℹ️ How to setup a user you can find [here](https://github.com/GetStream/stream-chat-swift/wiki/User-setup).
+> ℹ️ You can find how to setup a user [here](https://github.com/GetStream/stream-chat-swift/wiki/User-setup).
+
+## Connecting & Disconnecting
+If you use our UI components, they handle the connection internally. They use lazy connection, so they'll only connect when you use them & they'll disconnect when they're disposed. You don't need to handle connection manually.
+
+If you choose to use our Core SDK only, you'll need to manually connect & disconnect with:
+```swift
+Client.shared.connect()
+```
+and
+```swift
+Client.shared.disconnect()
+```
 
 ## Additional Parameters
 
