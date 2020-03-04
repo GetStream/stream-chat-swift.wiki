@@ -1,9 +1,9 @@
-## Getting started
+#### Getting started
 * [Installation](https://github.com/GetStream/stream-chat-swift/wiki/Installation)
 * [Quick start](https://github.com/GetStream/stream-chat-swift/wiki/Quick-start)
 
-# v2.0
-## Low Level Client
+### v2.0
+#### Low Level Client
 * [Client setup](https://github.com/GetStream/stream-chat-swift/wiki/Client-setup)
 * [User setup & Token](https://github.com/GetStream/stream-chat-swift/wiki/User-setup)
 * [Logging](https://github.com/GetStream/stream-chat-swift/wiki/Logging)
@@ -16,8 +16,8 @@
 * [Event](https://github.com/GetStream/stream-chat-swift/wiki/Event)
 * [Device](https://github.com/GetStream/stream-chat-swift/wiki/Device)
 
-# v1.x
-## Core
+### v1.x
+#### Core
 * [Client setup](https://github.com/GetStream/stream-chat-swift/wiki/Client-setup)
 * [User setup & Token](https://github.com/GetStream/stream-chat-swift/wiki/User-setup)
 * [Logging](https://github.com/GetStream/stream-chat-swift/wiki/Logging)
@@ -36,12 +36,12 @@
 * [Push Notifications](https://github.com/GetStream/stream-chat-swift/wiki/Push-Notifications)
 * Presenters
 
-## UI Components
+#### UI Components
 * Channels
 * [Messages](https://github.com/GetStream/stream-chat-swift/wiki/Messages)
 * Composer Control
 * [Styles](https://github.com/GetStream/stream-chat-swift/wiki/Styles)
 
-## Debugging
+#### Debugging
 * [[Logging]]
 * [[RxSwift]]
