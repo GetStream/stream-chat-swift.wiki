@@ -28,6 +28,8 @@ You need to enable Push Notifications capability in your project settings to mak
 
 To make notifications works you have to ask a user for notifications permissions.
 
+You can handle the notification permissions yourself and you don't need to use Stream's `Notifications` singleton. We've incorporated this singleton to make notifications setup easier.
+
 ### Onboarding
 Usually, apps have an onboarding to prepare users for permissions, because if he denied permissions for the first time, then another way to enable permissions will be to ask the user to change notifications permissions in Settings.
 
@@ -82,7 +84,6 @@ Notifications.shared.showNewMessage = { messageReference in
 }
 ```
 
-> ⚠️ If you want to handle push notifications in your own `UNUserNotificationCenterDelegate` you need to set it before the first call of `Notifications.shared`.
 >
 > This could be useful to get a `MessageReference` from a notification in your delegate:
 > `Notifications.parseMessageReference(response: notificationResponse)` ([docs](https://getstream.github.io/stream-chat-swift/core/Classes/Notifications.html#/s:14StreamChatCore13NotificationsC21parseMessageReference20notificationResponseSS9channelId_AA11ChannelTypeO0jM0SS07messageK0tSgSo014UNNotificationI0C_tFZ))
