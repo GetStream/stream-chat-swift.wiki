@@ -2,7 +2,7 @@ When writing unit tests, make sure you follow this basic checklist. It should he
 
 - [ ] Use `StressTestCase` as the test superclass whenever there's multithreading involved. It will help you identify issues during our nightly stress test runs.
 - [ ] Mock classes should use `Atomic` wrapper for their properties to prevent crashes when writing and reading happen at the same time.
-- [ ] Use `AssertAsync.canBeReleased` in the `tearDown()` method to verify the object you're testing are properly released from the memory.
+- [ ] Use `AssertAsync.canBeReleased` in the `tearDown()` method to verify the objects you're testing are properly released from the memory.
 - [ ] The order of `AssertAsync.canBeReleased` matters and it should be done in the reversed order as the dependency tree. 
 
   Example:
