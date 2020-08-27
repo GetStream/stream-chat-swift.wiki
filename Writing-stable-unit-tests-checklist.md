@@ -1,0 +1,19 @@
+When writing unit tests, make sure you follow this basic checklist. It should help you write the tests the way they are stable and non-flaky. Because the majority of our tests are happening asynchronously, following this checklist should help you find possible race conditions and other problems.
+
+- [ ] Use `StressTestCase` as the test superclass whenever there's multithreading involved. It will help you identify issues during our nightly stress test runs.
+- [ ] Mock classes should use `Atomic` wrapper for their properties to prevent crashes when writing and reading happen at the same time.
+- [ ] Use `AssertAsync.canBeReleased` in the `tearDown()` method to verify the object you're testing are properly released from the memory.
+- [ ] The order of `AssertAsync.canBeReleased` matters and it should be done in the reversed order as the dependency tree. 
+
+  Example:
+  ```swift
+  // Dependency tree: `Environment` -> `Client` -> `Controller`
+
+  AssertAsync {
+    Assert.canBeReleased(&controller)
+    Assert.canBeReleased(&client)
+    Assert.canBeReleased(&environment)
+  }
+  ```
+
+- [ ] Unless it's the point of the tests, don't use `Client` in tests in the "production" setup, with the default background workers. In other words, when instantiating a `Client` for testing, use: `Client(config:workerBuilders:environment:)` initializer, not `Client(config:)`.
