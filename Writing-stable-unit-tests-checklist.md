@@ -16,4 +16,4 @@ When writing unit tests, make sure you follow this basic checklist. It should he
   }
   ```
 
-- [ ] Unless it's the point of the tests, don't use `Client` in tests in the "production" setup, with the default background workers. In other words, when instantiating a `Client` for testing, use: `Client(config:workerBuilders:environment:)` initializer, not `Client(config:)`.
+- [ ] Unless it's the point of the tests, don't use `Client` in tests in the "production" setup, with the default background workers. Most of the time you want to use `Client.mock` instead.
