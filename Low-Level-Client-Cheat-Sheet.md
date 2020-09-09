@@ -1,5 +1,51 @@
 This cheat sheet provides additional information to the official [Low Level Client documentation](https://getstream.io/chat/docs/introduction/?language=swift) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solution.
 
+## Chat Client
+
+### Creating a New Instance of Chat Client
+
+There are several basic approaches to creating a `ChatClient` instance.
+
+**In the most simple setup, you can create a singleton instance** of `ChatClient` and access it from everywhere:
+
+```swift
+extension ChatClient {
+    /// The singleton instance of `ChatClient`
+    static let shared: ChatClient = {
+        let config = ChatClientConfig(apiKey: APIKey("qk4nn7rpcn75"))
+        return ChatClient(config: config)
+    }()
+}
+
+Another approach is to create `ChatClient` instance only locally and pass it down to the view controller hierarchy. For example:
+
+```swift
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+    ) -> Bool {
+        let config = ChatClientConfig(apiKey: APIKey("qk4nn7rpcn75"))
+        let chatClient = ChatClient(config: config)
+        
+
+        return true
+    }
+}
+```
+
+
+
+
+### How Many `ChatClient` Instances Do I Need?
+
+For the absolute majority of use cases, one instance of `Client` object is needed for an app. 
+
+**You need multiple `Client` instances in one app when:**
+- You want to simultaneously show content from multiple different chats (with different `AppId` values)
+- You want to simultaneously show the same content as seen for different kinds of users. For example, the left window for an admin user, the right window for an anonymous user. In this case, it's recommended to always use `isLocalStorageEnabled = false` configuration.
+
+
 ## User
 
 ### Setting the current user
