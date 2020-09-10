@@ -2,7 +2,7 @@ This cheat sheet provides additional information to the official [Low Level Clie
 
 ## Chat Client
 
-### Creating a New Instance of Chat Client
+### -> Creating a New Instance of Chat Client
 
 There are several basic approaches to creating a `ChatClient` instance.
 
@@ -16,8 +16,11 @@ extension ChatClient {
         return ChatClient(config: config)
     }()
 }
+```
 
-Another approach is to create `ChatClient` instance only locally and pass it down to the view controller hierarchy. For example:
+Another approach is to **create `ChatClient` instance only locally and pass it down to the view controller hierarchy**. 
+
+For example:
 
 ```swift
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -28,6 +31,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let config = ChatClientConfig(apiKey: APIKey("qk4nn7rpcn75"))
         let chatClient = ChatClient(config: config)
         
+        let rootViewController = YourMainViewController(chatClient: chatClient)
+        
+        // your code to make rootViewController visible
 
         return true
     }
@@ -37,7 +43,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
 
-### How Many `ChatClient` Instances Do I Need?
+### -> How Many `ChatClient` Instances Do I Need?
 
 For the absolute majority of use cases, one instance of `Client` object is needed for an app. 
 
@@ -48,7 +54,7 @@ For the absolute majority of use cases, one instance of `Client` object is neede
 
 ## User
 
-### Setting the current user
+### -> Setting the current user
 
 ```swift
 let currentUserId: UserId = "add the real user Id here"
@@ -84,7 +90,7 @@ chatClient.currentUserController
 ```
 
 
-### Logging out
+### -> Logging out
 
 It's not possible to log out a user because the `Client` instance must always have a user assigned. 
 
@@ -92,7 +98,7 @@ It's not possible to log out a user because the `Client` instance must always ha
 
 **Destroying the current `Client` instance**
 
-You can simply destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client`. Once all view controllers are deallocated, so is the `Client` instance.
+You can simply destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client` via the controllers they own. Once all view controllers are deallocated, so are the controller and finally the `Client` instance.
 
 or **Setting the current user as anonymous**
 ```swift
@@ -115,25 +121,98 @@ chatClient.connectionController.connect { error in
 }
 ```
 
+## Channel List
+
+### -> Getting the Channels with the Current User as Member
+
+- **Using delegates**
 
 ```swift
-let currentUserId: UserId = "add the real user Id here"
-let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(string: "StarWars.com/Luke.jpeg")) 
-let accessToken: Token = "user-specific token"
+class ChannelsViewController: UIViewController {
 
-chatClient.setUser(
-    userId: currentUserId, 
-    userExtraData: extraData, 
-    token: token
-) { error in 
-    if error == nil {
-        // user sucessfully set
+   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+
+   override func viewDidLoad() {
+       super.viewDidLoad()
+       channelListController.delegate = self
+
+       // update your UI with the cached channels first, for example by calling reloadData() on UITableView
+       let locallyAvailableChannels = channelListController.channels
+   }
+}
+
+extension ChannelsViewController: ChannelListControllerDelegate { 
+    func controller(_ controller: ChannelListController, didChangeChannels changes: [ListChange<Channel>]) {
+        // The list of channels has changed. You can for example animate the changes:
+
+        tableView.beginUpdates()        
+        for change in changes {
+            switch change {
+            case let .insert(_, index: index):
+                tableView.insertRows(at: [index], with: .automatic)
+            // etc ...
+            }
+        }        
+        tableView.endUpdates()
     }
 }
 ```
 
+- **Using Combine**
+```swift
+class ChannelsViewController: UIViewController {
 
-### Channel List
+   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+
+   private var cancellables: Set<AnyCancellable> = []
+
+   override func viewDidLoad() {
+       super.viewDidLoad()
+
+       // update your UI with the cached channels first, for example by calling reloadData() on UITableView
+       let locallyAvailableChannels = channelListController.channels
+
+       // Observe changes to the list from the publishers
+        channelListController
+             .channelsChangesPublisher
+             .receive(on: RunLoop.main)
+             .sink { [weak self] changes in
+                // animate the changes to the channel list
+             }
+             .store(in: &cancellables)
+   }
+}
+```
+
+- **Using SwiftUI**
+```swift
+
+// View definition
+struct ChannelListView: View {
+    // TODO: It's safer to use `@StateObject` here because `@ObservedObject` can sometimes release the
+    // reference and this will crash.
+    @ObservedObject var channelList: ChannelListController.ObservableObject
+
+    init(channelListController: ChannelListController) {
+        self.channelList = channelListController.observableObject
+    }
+
+    var body: some View {
+        VStack {
+            List(channelList.channels, id: \.self) { channel in
+                Text(channel.extraData.name ?? "missing channel name")
+            }
+        }
+        .navigationBarTitle("Channels")
+    }
+}
+
+// Usage
+let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+let view = ChannelListView(channelListController: channelListController)
+
+```
+
 
 ### Channel
 
