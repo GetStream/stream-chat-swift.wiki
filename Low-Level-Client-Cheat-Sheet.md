@@ -69,17 +69,20 @@ chatClient.currentUserController
     }
 ```
 
+
 If you want to set the current user as an **anonymous user**:
+
 ```swift
 chatClient.currentUserController.setAnonymousUser()
 ```
+
 
 If you want to set the current user as a **guest user**:
 ```swift
 let currentUserId: UserId = "add the real user Id here"
 let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(string: "StarWars.com/Luke.jpeg")) 
 
-// guest users don't need access tokens
+// a guest user doesn't need an access token
 
 chatClient.currentUserController
     .setUser(userId: currentUserId, userExtraData: extraData) { error in 
@@ -214,9 +217,107 @@ let view = ChannelListView(channelListController: channelListController)
 ```
 
 
-### Channel
+## Channel
 
-### Messages
+### -> Getting Messages in the Channel
+
+- **Using delegates**
+
+```swift
+class ChannelsViewController: UIViewController {
+
+   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+
+   override func viewDidLoad() {
+       super.viewDidLoad()
+       channelListController.delegate = self
+
+       // update your UI with the cached channels first, for example by calling reloadData() on UITableView
+       let locallyAvailableChannels = channelListController.channels
+   }
+}
+
+extension ChannelsViewController: ChannelListControllerDelegate { 
+    func controller(_ controller: ChannelListController, didChangeChannels changes: [ListChange<Channel>]) {
+        // The list of channels has changed. You can for example animate the changes:
+
+        tableView.beginUpdates()        
+        for change in changes {
+            switch change {
+            case let .insert(_, index: index):
+                tableView.insertRows(at: [index], with: .automatic)
+            // etc ...
+            }
+        }        
+        tableView.endUpdates()
+    }
+} lj  
+```
+
+- **Using Combine**
+```swift
+class ChannelsViewController: UIViewController {
+
+   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+
+   private var cancellables: Set<AnyCancellable> = []
+
+   override func viewDidLoad() {
+       super.viewDidLoad()
+
+       // update your UI with the cached channels first, for example by calling reloadData() on UITableView
+       let locallyAvailableChannels = channelListController.channels
+
+       // Observe changes to the list from the publishers
+        channelListController
+             .channelsChangesPublisher
+             .receive(on: RunLoop.main)
+             .sink { [weak self] changes in
+                // animate the changes to the channel list
+             }
+             .store(in: &cancellables)
+   }
+}
+```
+
+- **Using SwiftUI**
+```swift
+
+// View definition
+struct ChannelListView: View {
+    // TODO: It's safer to use `@StateObject` here because `@ObservedObject` can sometimes release the
+    // reference and this will crash.
+    @ObservedObject var channelList: ChannelListController.ObservableObject
+
+    init(channelListController: ChannelListController) {
+        self.channelList = channelListController.observableObject
+    }
+
+    var body: some View {
+        VStack {
+            List(channelList.channels, id: \.self) { channel in
+                Text(channel.extraData.name ?? "missing channel name")
+            }
+        }
+        .navigationBarTitle("Channels")
+    }
+}
+
+// Usage
+let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+let view = ChannelListView(channelListController: channelListController)
+
+```
+
+
+
+
+### -> Creating a new Channel
+
+### -> Creating a new 1-1 Channel
+
+
+## Messages
 
 
 ### Working with Custom Extra Data
