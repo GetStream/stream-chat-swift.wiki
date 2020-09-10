@@ -96,17 +96,17 @@ It's not possible to log out a user because the `Client` instance must always ha
 
 **However, you can simulate this behavior by:**
 
-**Destroying the current `Client` instance**
+- **Destroying the current `Client` instance**
 
 You can simply destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client` via the controllers they own. Once all view controllers are deallocated, so are the controller and finally the `Client` instance.
 
-or **Setting the current user as anonymous**
+- or **Setting the current user as anonymous**
 ```swift
 chatClient.currentUserController.setAnonymousUser()
 ```
 
 
-or **Disconnecting the client**
+- or **Disconnecting the client**
 
 This makes the `Client` instance stop receiving any updates from the server. You can later reconnect without having to set the current user again.
 ```swift
