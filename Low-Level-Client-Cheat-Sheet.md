@@ -330,5 +330,11 @@ let view = ChannelListView(channelListController: channelListController)
 
 ## Messages
 
-
 ### Working with Custom Extra Data
+
+## Under the Hood
+
+This section contains additional information about the SDK which might help you use it in the best possible way. However, for the majority of use cases, you don't need to know such details to successfully use it in your project.
+
+### Ownership Model
+
