@@ -61,7 +61,7 @@ let currentUserId: UserId = "add the real user Id here"
 let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(string: "StarWars.com/Luke.jpeg")) 
 let accessToken: Token = "user-specific token"
 
-chatClient.currentUserController
+chatClient.currentUserController()
     .setUser(userId: currentUserId, userExtraData: extraData, token: token) { error in 
        if error == nil {
            // user sucessfully set
@@ -73,7 +73,7 @@ chatClient.currentUserController
 If you want to set the current user as an **anonymous user**:
 
 ```swift
-chatClient.currentUserController.setAnonymousUser()
+chatClient.currentUserController().setAnonymousUser()
 ```
 
 
@@ -84,7 +84,7 @@ let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(stri
 
 // a guest user doesn't need an access token
 
-chatClient.currentUserController
+chatClient.currentUserController()
     .setUser(userId: currentUserId, userExtraData: extraData) { error in 
        if error == nil {
            // user sucessfully set
@@ -105,7 +105,7 @@ You can simply destroy all references to the `Client` instance once you don't ne
 
 - or **Setting the current user as anonymous**
 ```swift
-chatClient.currentUserController.setAnonymousUser()
+chatClient.currentUserController().setAnonymousUser()
 ```
 
 
@@ -113,11 +113,11 @@ chatClient.currentUserController.setAnonymousUser()
 
 This makes the `Client` instance stop receiving any updates from the server. You can later reconnect without having to set the current user again.
 ```swift
-chatClient.connectionController.disconnect()
+chatClient.connectionController().disconnect()
 
 // when you want to reconnect
 
-chatClient.connectionController.connect { error in 
+chatClient.connectionController().connect { error in 
     if error == nil {
        // connection successfull
     }
@@ -141,6 +141,9 @@ class ChannelsViewController: UIViewController {
 
        // update your UI with the cached channels first, for example by calling reloadData() on UITableView
        let locallyAvailableChannels = channelListController.channels
+
+       // call `synchronize()` to get update the cached data. the updates will be delivers using delegate methods
+       channelListController.synchronize()
    }
 }
 
@@ -207,6 +210,10 @@ struct ChannelListView: View {
             }
         }
         .navigationBarTitle("Channels")
+        .onAppear { 
+            // call `synchronize()` to get update the cached data
+            channelList.synchronize() 
+        }
     }
 }
 
@@ -300,6 +307,10 @@ struct ChannelListView: View {
             }
         }
         .navigationBarTitle("Channels")
+        .onAppear { 
+            // call `synchronize()` to start updating the cached data
+            channelList.synchronize() 
+        }
     }
 }
 
