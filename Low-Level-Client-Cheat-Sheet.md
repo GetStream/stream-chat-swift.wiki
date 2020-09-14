@@ -22,6 +22,12 @@ This cheat sheet provides additional information to the official [Low Level Clie
   - [Working with Custom Extra Data](#section-id-522)
   - [Under the Hood](#section-id-524)
   
+---
+
+Didn't find what you were looking for? Open an [issue in our repo](https://github.com/GetStream/stream-chat-swift/issues) and suggest a new topic!
+
+---
+
 <div id='section-id-3'/>
 
 ## Chat Client
