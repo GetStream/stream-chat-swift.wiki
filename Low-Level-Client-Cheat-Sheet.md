@@ -5,7 +5,7 @@ This cheat sheet provides additional information to the official [Low Level Clie
 
   - [Chat Client](#section-id-3)
     - [Creating a New Instance of Chat Client](#section-id-5)
-    - [How Many  Instances Do I Need?](#section-id-46)
+    - [How Many ChatClient Instances Do I Need?](#section-id-46)
   - [User](#section-id-55)
     - [Setting the current user](#section-id-57)
     - [Logging out](#section-id-96)
