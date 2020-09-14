@@ -1,8 +1,34 @@
+
 This cheat sheet provides additional information to the official [Low Level Client documentation](https://getstream.io/chat/docs/introduction/?language=swift) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solution.
+
+#### Summary 
+
+  - [Chat Client](#section-id-3)
+    - [Creating a New Instance of Chat Client](#section-id-5)
+    - [How Many  Instances Do I Need?](#section-id-46)
+  - [User](#section-id-55)
+    - [Setting the current user](#section-id-57)
+    - [Logging out](#section-id-96)
+  - [Channel List](#section-id-127)
+    - [Getting the Channels with the Current User as Member](#section-id-129)
+  - [Channel](#section-id-232)
+    - [Getting Messages in the Channel](#section-id-234)
+    - [Creating a new Channel](#section-id-337)
+    - [Creating a new 1-1 Channel](#section-id-371)
+  - [Messages](#section-id-402)
+    - [Sending a Message](#section-id-404)
+    - [Deleting a Message](#section-id-443)
+    - [Editing a Message](#section-id-484)
+  - [Working with Custom Extra Data](#section-id-522)
+  - [Under the Hood](#section-id-524)
+  
+<div id='section-id-3'/>
 
 ## Chat Client
 
-### -> Creating a New Instance of Chat Client
+<div id='section-id-5'/>
+
+### Creating a New Instance of Chat Client
 
 There are several basic approaches to creating a `ChatClient` instance.
 
@@ -27,7 +53,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-    ) -> Bool {
+    ) Bool {
         let config = ChatClientConfig(apiKey: APIKey("qk4nn7rpcn75"))
         let chatClient = ChatClient(config: config)
         
@@ -43,7 +69,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
 
-### -> How Many `ChatClient` Instances Do I Need?
+<div id='section-id-46'/>
+
+### How Many `ChatClient` Instances Do I Need?
 
 For the absolute majority of use cases, one instance of `Client` object is needed for an app. 
 
@@ -52,9 +80,13 @@ For the absolute majority of use cases, one instance of `Client` object is neede
 - You want to simultaneously show the same content as seen for different kinds of users. For example, the left window for an admin user, the right window for an anonymous user. In this case, it's recommended to always use `isLocalStorageEnabled = false` configuration.
 
 
+<div id='section-id-55'/>
+
 ## User
 
-### -> Setting the current user
+<div id='section-id-57'/>
+
+### Setting the current user
 
 ```swift
 let currentUserId: UserId = "add the real user Id here"
@@ -93,7 +125,9 @@ chatClient.currentUserController()
 ```
 
 
-### -> Logging out
+<div id='section-id-96'/>
+
+### Logging out
 
 It's not possible to log out a user because the `Client` instance must always have a user assigned. 
 
@@ -101,7 +135,7 @@ It's not possible to log out a user because the `Client` instance must always ha
 
 - **Destroying the current `Client` instance**
 
-You can simply destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client` via the controllers they own. Once all view controllers are deallocated, so are the controller and finally the `Client` instance.
+You can simply destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client` via the controllers they own. Once all view controllers are deallocated, so are the controllers and finally the `Client` instance.
 
 - or **Setting the current user as anonymous**
 ```swift
@@ -124,9 +158,13 @@ chatClient.currentUserController().connect { error in
 }
 ```
 
+<div id='section-id-127'/>
+
 ## Channel List
 
-### -> Getting the Channels with the Current User as Member
+<div id='section-id-129'/>
+
+### Getting the Channels with the Current User as Member
 
 - **Using UIKit and Delegates**
 
@@ -229,9 +267,13 @@ let view = ChannelListView(channelListController: channelListController)
 ```
 
 
+<div id='section-id-232'/>
+
 ## Channel
 
-### -> Getting Messages in the Channel
+<div id='section-id-234'/>
+
+### Getting Messages in the Channel
 
 - **Using UIKit and Delegates**
 
@@ -334,7 +376,9 @@ let view = ChannelView(channelController: channelController)
 
 ```
 
-### -> Creating a new Channel
+<div id='section-id-337'/>
+
+### Creating a new Channel
 
 You can create a new channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
 
@@ -368,7 +412,9 @@ controller.synchronize { error in
 } 
 ```
 
-### -> Creating a new 1-1 Channel
+<div id='section-id-371'/>
+
+### Creating a new 1-1 Channel
 
 Direct messaging channels derived their `ChannelId` automatically from their members. You can create a new 1-1 channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
 
@@ -399,9 +445,13 @@ controller.synchronize { error in
 ```
 
 
+<div id='section-id-402'/>
+
 ## Messages
 
-### -> Sending a Message
+<div id='section-id-404'/>
+
+### Sending a Message
 
 Sending a new message to a channel has several phases.
 
@@ -413,19 +463,19 @@ Sending a new message to a channel has several phases.
                                     └─▶   `sendingFailed`                                                         
 ```
 
-This makes it possible to update your UI with the message new immediately without blocking the UI.
+This makes it possible to update your UI with the new message immediately without blocking the UI.
 
 ```swift
 class MyChannelViewController: UIViewController {
     let controller = ChannelController(cid: <id of the channel>)
 
     func sendMessage(text: String) {
-        // This method creates a new message locally with the `localState == .pendingSend`
+        // This method creates a new message locally, initially with `localState == .pendingSend`
         controller.createNewMessage(text: text)
     }
 
     // Example handling for Message local state:
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell { 
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) UITableViewCell { 
         ...
         let message = controller.messages[indexPath.row]
         if message.localState == .pendingSend {
@@ -440,7 +490,9 @@ class MyChannelViewController: UIViewController {
 ```
 
 
-### -> Deleting a Message
+<div id='section-id-443'/>
+
+### Deleting a Message
 
 Deleting a message is performed using a `MessageController` created for the given message.
 
@@ -467,7 +519,7 @@ class MyChannelViewController: UIViewController {
     }
 
     // Example handling for Message local state:
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell { 
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) UITableViewCell { 
         ...
         let message = controller.messages[indexPath.row]
         if message.localState == .deleting {
@@ -481,7 +533,9 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
-### -> Editing a Message
+<div id='section-id-484'/>
+
+### Editing a Message
 
 Editing a message has several phases.
 
@@ -505,7 +559,7 @@ class MyChannelViewController: UIViewController {
     }
 
     // Example handling for Message local state:
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell { 
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) UITableViewCell { 
         ...
         let message = controller.messages[indexPath.row]
         if message.localState == .pendingSync {
@@ -519,11 +573,16 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
+<div id='section-id-522'/>
+
 ## Working with Custom Extra Data
+
+WIP
+
+<div id='section-id-524'/>
 
 ## Under the Hood
 
 This section contains additional information about the SDK which might help you use it in the best possible way. However, for the majority of use cases, you don't need to know such details to successfully use it in your project.
 
-### -> Ownership Model
-
+WIP
