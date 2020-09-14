@@ -353,7 +353,7 @@ let controller = chatClient.channelController(
 
 // At this point, the channel is not created yet, but you can use the `controller` already. 
 //
-// This is handy for optimistic UI updates. You can already show the chat UI to the client while
+// This is handy for optimistic UI updates. You can already show the chat UI to the user while
 // the channel is being created. The message sending UI should be disabled until `controller`'s state 
 // changes to `remoteDataFetched`.
 let someViewController = SomeViewController(channelController: controller)
@@ -376,11 +376,11 @@ Direct messaging channels derived their `ChannelId` automatically from their mem
 
 let newChannelMemberIds: Set<UserId> = [chatClient.currentUserId, someOtherUserId]
 
-let controller = chatClient.channelController(createDirectMessageChannelWith:newChannelMemberIds)
+let controller = chatClient.channelController(createDirectMessageChannelWith: newChannelMemberIds)
 
 // At this point, the channel is not created yet, but you can use the `controller` already. 
 //
-// This is handy for optimistic UI updates. You can already show the chat UI to the client while
+// This is handy for optimistic UI updates. You can already show the chat UI to the user while
 // the channel is being created. The message sending UI should be disabled until `controller`'s state 
 // changes to `remoteDataFetched`. 
 // 
@@ -402,6 +402,122 @@ controller.synchronize { error in
 ## Messages
 
 ### -> Sending a Message
+
+Sending a new message to a channel has several phases.
+
+**`Message.localState` phases when sending a message:**
+
+```
+                                    ┌──▶  `nil` if success 
+  `pendingSend` ──────▶ `sending` ──┤                      
+                                    └─▶   `sendingFailed`                                                         
+```
+
+This makes it possible to update your UI with the message new immediately without blocking the UI.
+
+```swift
+class MyChannelViewController: UIViewController {
+    let controller = ChannelController(cid: <id of the channel>)
+
+    func sendMessage(text: String) {
+        // This method creates a new message locally with the `localState == .pendingSend`
+        controller.createNewMessage(text: text)
+    }
+
+    // Example handling for Message local state:
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell { 
+        ...
+        let message = controller.messages[indexPath.row]
+        if message.localState == .pendingSend {
+            // show message as pending send
+
+        } else if message.localState == .sendingFailed {
+            // show retry button for the message
+        }
+        ...
+    }
+}
+```
+
+
+### -> Deleting a Message
+
+Deleting a message is performed using a `MessageController` created for the given message.
+
+**`Message.localState` phases when deleting a message:**
+```
+                ┌──▶  `nil` if success 
+   `deleting` ──┤                      
+                └─▶  `deletingFailed`                                
+```
+
+```swift
+class MyChannelViewController: UIViewController {
+    let controller = ChannelController(cid: <id of the channel>)
+
+    func deleteMessage(message: Message) {
+        // Create a `MessageController` for the message you want to delete
+        let messageController = controller.client.messageController(
+            cid: channelController.channelQuery.cid,
+            messageId: message.id
+        )
+
+        // Delete the message
+        messageController.deleteMessage()
+    }
+
+    // Example handling for Message local state:
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell { 
+        ...
+        let message = controller.messages[indexPath.row]
+        if message.localState == .deleting {
+            // show message as being deleted
+
+        } else if message.localState == .deletingFailed {
+            // show retry button for deleting the message
+        }
+        ...
+    }
+}
+```
+
+### -> Editing a Message
+
+Editing a message has several phases.
+
+**`MessageModel.localState` phases when editing a message:**
+
+```
+                                    ┌──▶  `nil` if success 
+  `pendingSync` ──────▶ `syncing` ──┤                      
+                                    └─▶   `syncingFailed`                                                         
+```
+
+This makes it possible to update your UI with the updated message immediately without blocking the UI.
+
+```swift
+class MyChannelViewController: UIViewController {
+    let controller = ChannelController(cid: <id of the channel>)
+
+    func sendMessage(text: String) {
+        // This method creates a new message locally with the `localState == .pendingSend`
+        controller.createNewMessage(text: text)
+    }
+
+    // Example handling for Message local state:
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell { 
+        ...
+        let message = controller.messages[indexPath.row]
+        if message.localState == .pendingSync {
+            // show message as not being synced with the servers
+
+        } else if message.localState == .syncingFailed {
+            // show retry button
+        }
+        ...
+    }
+}
+```
 
 ## Working with Custom Extra Data
 
