@@ -177,9 +177,11 @@ chatClient.currentUserController().connect { error in
 ```swift
 class ChannelListViewController: UIViewController {
 
-   let channelListController = chatClient.channelListController(filter: .in("members", [chatClient.currentUserId]))
+    let channelListController = chatClient.channelListController(
+       query: ChannelListQuery(filter: .in("members", [chatClient.currentUserId]))
+    )
 
-   override func viewDidLoad() {
+    override func viewDidLoad() {
        super.viewDidLoad()
        channelListController.delegate = self
 
@@ -188,7 +190,7 @@ class ChannelListViewController: UIViewController {
 
        // call `synchronize()` to update the locally cached data. the updates will be delivered using delegate methods
        channelListController.synchronize()
-   }
+    }
 }
 
 extension ChannelListViewController: ChannelListControllerDelegate { 
@@ -213,11 +215,13 @@ extension ChannelListViewController: ChannelListControllerDelegate {
 ```swift
 class ChannelsViewController: UIViewController {
 
-   let channelListController = chatClient.channelListController(filter: .in("members", [chatClient.currentUserId]))
+    let channelListController = chatClient.channelListController(
+       query: ChannelListQuery(filter: .in("members", [chatClient.currentUserId]))
+    )
 
-   private var cancellables: Set<AnyCancellable> = []
+    private var cancellables: Set<AnyCancellable> = []
 
-   override func viewDidLoad() {
+    override func viewDidLoad() {
        super.viewDidLoad()
 
        // update your UI with the cached channels first, for example by calling reloadData() on UITableView
@@ -234,7 +238,7 @@ class ChannelsViewController: UIViewController {
 
        // call `synchronize()` to update the locally cached data. the updates will be delivered using channelsChangesPublisher
        channelListController.synchronize()
-   }
+    }
 }
 ```
 
@@ -267,9 +271,11 @@ struct ChannelListView: View {
 
 // Usage
 
-let channelListController = chatClient.channelListController(filter: .in("members", [chatClient.currentUserId]))
-let view = ChannelListView(channelListController: channelListController)
+let channelListController = chatClient.channelListController(
+    query: ChannelListQuery(filter: .in("members", [chatClient.currentUserId]))
+)
 
+let view = ChannelListView(channelListController: channelListController)
 ```
 
 
