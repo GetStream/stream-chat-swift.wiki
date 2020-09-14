@@ -64,7 +64,7 @@ let accessToken: Token = "user-specific token"
 chatClient.currentUserController()
     .setUser(userId: currentUserId, userExtraData: extraData, token: token) { error in 
        if error == nil {
-           // user sucessfully set
+           // user successfully set
        }
     }
 ```
@@ -87,7 +87,7 @@ let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(stri
 chatClient.currentUserController()
     .setUser(userId: currentUserId, userExtraData: extraData) { error in 
        if error == nil {
-           // user sucessfully set
+           // user successfully set
        }
     }
 ```
@@ -113,13 +113,13 @@ chatClient.currentUserController().setAnonymousUser()
 
 This makes the `Client` instance stop receiving any updates from the server. You can later reconnect without having to set the current user again.
 ```swift
-chatClient.connectionController().disconnect()
+chatClient.currentUserController().disconnect()
 
 // when you want to reconnect
 
-chatClient.connectionController().connect { error in 
+chatClient.currentUserController().connect { error in 
     if error == nil {
-       // connection successfull
+       // connection successful
     }
 }
 ```
@@ -128,12 +128,12 @@ chatClient.connectionController().connect { error in
 
 ### -> Getting the Channels with the Current User as Member
 
-- **Using delegates**
+- **Using UIKit and Delegates**
 
 ```swift
-class ChannelsViewController: UIViewController {
+class ChannelListViewController: UIViewController {
 
-   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+   let channelListController = chatClient.channelListController(filter: .in("members", [chatClient.currentUserId]))
 
    override func viewDidLoad() {
        super.viewDidLoad()
@@ -142,12 +142,12 @@ class ChannelsViewController: UIViewController {
        // update your UI with the cached channels first, for example by calling reloadData() on UITableView
        let locallyAvailableChannels = channelListController.channels
 
-       // call `synchronize()` to get update the cached data. the updates will be delivers using delegate methods
+       // call `synchronize()` to update the locally cached data. the updates will be delivered using delegate methods
        channelListController.synchronize()
    }
 }
 
-extension ChannelsViewController: ChannelListControllerDelegate { 
+extension ChannelListViewController: ChannelListControllerDelegate { 
     func controller(_ controller: ChannelListController, didChangeChannels changes: [ListChange<Channel>]) {
         // The list of channels has changed. You can for example animate the changes:
 
@@ -164,11 +164,12 @@ extension ChannelsViewController: ChannelListControllerDelegate {
 }
 ```
 
-- **Using Combine**
+- **Using UIKit and Combine**
+
 ```swift
 class ChannelsViewController: UIViewController {
 
-   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+   let channelListController = chatClient.channelListController(filter: .in("members", [chatClient.currentUserId]))
 
    private var cancellables: Set<AnyCancellable> = []
 
@@ -186,17 +187,20 @@ class ChannelsViewController: UIViewController {
                 // animate the changes to the channel list
              }
              .store(in: &cancellables)
+
+       // call `synchronize()` to update the locally cached data. the updates will be delivered using channelsChangesPublisher
+       channelListController.synchronize()
    }
 }
 ```
 
 - **Using SwiftUI**
+
 ```swift
 
 // View definition
+
 struct ChannelListView: View {
-    // TODO: It's safer to use `@StateObject` here because `@ObservedObject` can sometimes release the
-    // reference and this will crash.
     @ObservedObject var channelList: ChannelListController.ObservableObject
 
     init(channelListController: ChannelListController) {
@@ -211,14 +215,15 @@ struct ChannelListView: View {
         }
         .navigationBarTitle("Channels")
         .onAppear { 
-            // call `synchronize()` to get update the cached data
+            // call `synchronize()` to update the locally cached data.
             channelList.synchronize() 
         }
     }
 }
 
 // Usage
-let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+
+let channelListController = chatClient.channelListController(filter: .in("members", [chatClient.currentUserId]))
 let view = ChannelListView(channelListController: channelListController)
 
 ```
@@ -228,59 +233,69 @@ let view = ChannelListView(channelListController: channelListController)
 
 ### -> Getting Messages in the Channel
 
-- **Using delegates**
+- **Using UIKit and Delegates**
 
 ```swift
-class ChannelsViewController: UIViewController {
+class ChannelViewController: UIViewController {
 
-   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+   let channelController = chatClient.channelController(cid: <id of the channel>)
 
    override func viewDidLoad() {
        super.viewDidLoad()
-       channelListController.delegate = self
+       channelController.delegate = self
 
-       // update your UI with the cached channels first, for example by calling reloadData() on UITableView
-       let locallyAvailableChannels = channelListController.channels
+       // update your UI with the cached messages first, for example by calling reloadData() on UITableView
+       let locallyAvailableMessages = channelController.messages
+
+       // call `synchronize()` to update the locally cached data. the updates will be delivered using delegate methods
+       channelController.synchronize()
    }
 }
 
-extension ChannelsViewController: ChannelListControllerDelegate { 
-    func controller(_ controller: ChannelListController, didChangeChannels changes: [ListChange<Channel>]) {
-        // The list of channels has changed. You can for example animate the changes:
-
-        tableView.beginUpdates()        
+extension ChannelViewController: ChannelControllerDelegate { 
+    func channelController(_ channelController: ChannelController, didUpdateMessages changes: [ListChange<Message>]) {
+        // For example, you can animate the changes in UITableView
+        tableView.beginUpdates()
+        
         for change in changes {
             switch change {
             case let .insert(_, index: index):
                 tableView.insertRows(at: [index], with: .automatic)
-            // etc ...
+            case let .move(_, fromIndex: fromIndex, toIndex: toIndex):
+                tableView.moveRow(at: fromIndex, to: toIndex)
+            case let .update(_, index: index):
+                tableView.reloadRows(at: [index], with: .automatic)
+            case let .remove(_, index: index):
+                tableView.deleteRows(at: [index], with: .automatic)
             }
-        }        
+        }
+        
         tableView.endUpdates()
     }
-} lj  
+}
 ```
 
-- **Using Combine**
-```swift
-class ChannelsViewController: UIViewController {
+- **Using UIKit and Combine**
 
-   let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
+```swift
+class ChannelViewController: UIViewController {
+
+   let channelController = chatClient.channelController(cid: <id of the channel>)
 
    private var cancellables: Set<AnyCancellable> = []
 
    override func viewDidLoad() {
        super.viewDidLoad()
 
-       // update your UI with the cached channels first, for example by calling reloadData() on UITableView
-       let locallyAvailableChannels = channelListController.channels
+       // update your UI with the cached messages first, for example by calling reloadData() on UITableView
+       let locallyAvailableMessages = channelController.messages
 
-       // Observe changes to the list from the publishers
+       // Observe changes to the list of messages
         channelListController
-             .channelsChangesPublisher
+             .messagesChangesPublisher
              .receive(on: RunLoop.main)
              .sink { [weak self] changes in
-                // animate the changes to the channel list
+                // animate the changes to the message list
              }
              .store(in: &cancellables)
    }
@@ -288,53 +303,111 @@ class ChannelsViewController: UIViewController {
 ```
 
 - **Using SwiftUI**
+
 ```swift
 
 // View definition
-struct ChannelListView: View {
-    // TODO: It's safer to use `@StateObject` here because `@ObservedObject` can sometimes release the
-    // reference and this will crash.
-    @ObservedObject var channelList: ChannelListController.ObservableObject
+struct ChannelView: View {
+    @ObservedObject var channelController: ChannelController.ObservableObject
 
-    init(channelListController: ChannelListController) {
-        self.channelList = channelListController.observableObject
+    init(channelController: ChannelController) {
+        self.channelController = channelController.observableObject
     }
 
     var body: some View {
         VStack {
-            List(channelList.channels, id: \.self) { channel in
-                Text(channel.extraData.name ?? "missing channel name")
+            List(channelController.messages, id: \.self) { message in
+                Text(message.text)
             }
         }
-        .navigationBarTitle("Channels")
+        .navigationBarTitle(channelController.channel.name ?? "Messages")
         .onAppear { 
             // call `synchronize()` to start updating the cached data
-            channelList.synchronize() 
+            channelController.synchronize() 
         }
     }
 }
 
 // Usage
-let channelListController = chatClient.channelListControler(filter: .in("members", [chatClient.currentUserId]))
-let view = ChannelListView(channelListController: channelListController)
+let channelController = chatClient.channelController(cid: <channel id>)
+let view = ChannelView(channelController: channelController)
 
 ```
 
-
-
-
 ### -> Creating a new Channel
 
+You can create a new channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
+
+```swift
+// A unique identifier of a channel
+let id = UUID().uuidString
+
+// A `ChannelId` for the new channel. `ChannelId` is a combination of channel's type and a unique identifier of the channel.
+let cid = ChannelId(type: .messaging, id: id)
+
+let controller = chatClient.channelController(
+    createChannelWithId: cid, // Assign `cid` for the new channel
+    members: [chatClient.currentUserId], // Add users to the new channel
+    extraData: .init(name: "My new channel", imageURL: nil) // Set the name for the channel
+)
+
+// At this point, the channel is not created yet, but you can use the `controller` already. 
+//
+// This is handy for optimistic UI updates. You can already show the chat UI to the client while
+// the channel is being created. The message sending UI should be disabled until `controller`'s state 
+// changes to `remoteDataFetched`.
+let someViewController = SomeViewController(channelController: controller)
+
+// ... your code to present the view controller
+
+// The channel is created when `synchronize { }` is called:
+controller.synchronize { error in
+    if error == nil {
+        // The channel was successfully created
+    }
+} 
+```
+
 ### -> Creating a new 1-1 Channel
+
+Direct messaging channels derived their `ChannelId` automatically from their members. You can create a new 1-1 channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
+
+```swift
+
+let newChannelMemberIds: Set<UserId> = [chatClient.currentUserId, someOtherUserId]
+
+let controller = chatClient.channelController(createDirectMessageChannelWith:newChannelMemberIds)
+
+// At this point, the channel is not created yet, but you can use the `controller` already. 
+//
+// This is handy for optimistic UI updates. You can already show the chat UI to the client while
+// the channel is being created. The message sending UI should be disabled until `controller`'s state 
+// changes to `remoteDataFetched`. 
+// 
+// If there are some existing messages between the current user and `someOtherUser`, they will
+// be loaded automatically by `controller`.
+let someViewController = SomeViewController(channelController: controller)
+
+// ... your code to present the view controller
+
+// The channel is created when `synchronize { }` is called:
+controller.synchronize { error in
+    if error == nil {
+        // The channel was successfully created
+    }
+} 
+```
 
 
 ## Messages
 
-### Working with Custom Extra Data
+### -> Sending a Message
+
+## Working with Custom Extra Data
 
 ## Under the Hood
 
 This section contains additional information about the SDK which might help you use it in the best possible way. However, for the majority of use cases, you don't need to know such details to successfully use it in your project.
 
-### Ownership Model
+### -> Ownership Model
 
