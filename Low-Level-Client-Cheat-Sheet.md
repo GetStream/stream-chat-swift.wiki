@@ -3,7 +3,7 @@ This cheat sheet provides additional information to the official [Low Level Clie
 
 #### Summary 
 
-  - [Chat Client](#section-id-3)
+  - [Chat Client](#chat-client)
     - [Creating a New Instance of Chat Client](#section-id-5)
     - [How Many ChatClient Instances Do I Need?](#section-id-46)
   - [User](#section-id-55)
