@@ -28,11 +28,11 @@ Didn't find what you were looking for? Open an [issue in our repo](https://githu
 
 ---
 
-<div id='section-id-3'/>
+<div id="section-id-3"/>
 
 ## Chat Client
 
-<div id='section-id-5'/>
+<div id="section-id-5"/>
 
 ### Creating a New Instance of Chat Client
 
@@ -75,7 +75,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
 
-<div id='section-id-46'/>
+<div id="section-id-46"/>
 
 ### How Many `ChatClient` Instances Do I Need?
 
@@ -86,11 +86,11 @@ For the absolute majority of use cases, one instance of `Client` object is neede
 - You want to simultaneously show the same content as seen for different kinds of users. For example, the left window for an admin user, the right window for an anonymous user. In this case, it's recommended to always use `isLocalStorageEnabled = false` configuration.
 
 
-<div id='section-id-55'/>
+<div id="section-id-55"/>
 
 ## User
 
-<div id='section-id-57'/>
+<div id="section-id-57"/>
 
 ### Setting the current user
 
@@ -131,7 +131,7 @@ chatClient.currentUserController()
 ```
 
 
-<div id='section-id-96'/>
+<div id="section-id-96"/>
 
 ### Logging out
 
@@ -164,11 +164,11 @@ chatClient.currentUserController().connect { error in
 }
 ```
 
-<div id='section-id-127'/>
+<div id="section-id-127"/>
 
 ## Channel List
 
-<div id='section-id-129'/>
+<div id="section-id-129"/>
 
 ### Getting the Channels with the Current User as Member
 
@@ -279,11 +279,11 @@ let view = ChannelListView(channelListController: channelListController)
 ```
 
 
-<div id='section-id-232'/>
+<div id="section-id-232"/>
 
 ## Channel
 
-<div id='section-id-234'/>
+<div id="section-id-234"/>
 
 ### Getting Messages in the Channel
 
@@ -388,7 +388,7 @@ let view = ChannelView(channelController: channelController)
 
 ```
 
-<div id='section-id-337'/>
+<div id="section-id-337"/>
 
 ### Creating a new Channel
 
@@ -424,7 +424,7 @@ controller.synchronize { error in
 } 
 ```
 
-<div id='section-id-371'/>
+<div id="section-id-371"/>
 
 ### Creating a new 1-1 Channel
 
@@ -457,11 +457,11 @@ controller.synchronize { error in
 ```
 
 
-<div id='section-id-402'/>
+<div id="section-id-402"/>
 
 ## Messages
 
-<div id='section-id-404'/>
+<div id="section-id-404"/>
 
 ### Sending a Message
 
@@ -502,7 +502,7 @@ class MyChannelViewController: UIViewController {
 ```
 
 
-<div id='section-id-443'/>
+<div id="section-id-443"/>
 
 ### Deleting a Message
 
@@ -545,7 +545,7 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
-<div id='section-id-484'/>
+<div id="section-id-484"/>
 
 ### Editing a Message
 
@@ -585,13 +585,13 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
-<div id='section-id-522'/>
+<div id="section-id-522"/>
 
 ## Working with Custom Extra Data
 
 WIP
 
-<div id='section-id-524'/>
+<div id="section-id-524"/>
 
 ## Under the Hood
 
