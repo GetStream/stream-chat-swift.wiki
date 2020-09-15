@@ -1,5 +1,5 @@
 
-This cheat sheet provides additional information to the official [Low Level Client documentation](https://getstream.io/chat/docs/introduction/?language=swift) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
+This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/introduction/?language=swift) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
 
 #### Summary 
 
