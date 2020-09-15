@@ -71,7 +71,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ### How Many `ChatClient` Instances Do I Need?
 
-For the absolute majority of use cases, one instance of `Client` object is needed for an app. 
+For the absolute majority of use cases, an app needs one instance of the `Client` object. 
 
 **You need multiple `Client` instances in one app when:**
 - You want to simultaneously show content from multiple different chats (with different `AppId` values)
@@ -121,13 +121,13 @@ chatClient.currentUserController()
 
 ### Logging out
 
-It's not possible to log out a user because the `Client` instance must always have a user assigned. 
+It's impossible to log out a user because the `Client` instance must always have a user assigned. 
 
 **However, you can simulate this behavior by:**
 
 - **Destroying the current `Client` instance**
 
-You can simply destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client` via the controllers they own. Once all view controllers are deallocated, so are the controllers and finally the `Client` instance.
+You can destroy all references to the `Client` instance once you don't need it. Every `Controller` holds a strong reference to the parent `Client` instance. You can use this to your advantage and have your view controllers holding a strong reference to `Client` via their referenced controllers. Once all view controllers are deallocated, so are the controllers and, finally, the `Client` instance.
 
 - or **Setting the current user as anonymous**
 ```swift
@@ -137,7 +137,7 @@ chatClient.currentUserController().setAnonymousUser()
 
 - or **Disconnecting the client**
 
-This makes the `Client` instance stop receiving any updates from the server. You can later reconnect without having to set the current user again.
+This method makes the `Client` instance stop receiving any updates from the server. You can later reconnect without having to set the current user again.
 ```swift
 chatClient.currentUserController().disconnect()
 
@@ -368,7 +368,7 @@ let view = ChannelView(channelController: channelController)
 
 ### Creating a new Channel
 
-You can create a new channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
+You can create a new channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel creation was successful.
 
 ```swift
 // A unique identifier of a channel
@@ -383,10 +383,10 @@ let controller = chatClient.channelController(
     extraData: .init(name: "My new channel", imageURL: nil) // Set the name for the channel
 )
 
-// At this point, the channel is not created yet, but you can use the `controller` already. 
+// At this point, the channel does not exist yet, but you can use the `controller` already. 
 //
 // This is handy for optimistic UI updates. You can already show the chat UI to the user while
-// the channel is being created. The message sending UI should be disabled until `controller`'s state 
+// the channel is being created. The message sending UI should be disabled until the `controller`'s state 
 // changes to `remoteDataFetched`.
 let someViewController = SomeViewController(channelController: controller)
 
@@ -402,7 +402,7 @@ controller.synchronize { error in
 
 ### Creating a new 1-1 Channel
 
-Direct messaging channels derived their `ChannelId` automatically from their members. You can create a new 1-1 channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
+Direct messaging channels derived their `ChannelId` automatically from their members. You can create a new 1-1 channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel creation was successful.
 
 ```swift
 
@@ -410,10 +410,10 @@ let newChannelMemberIds: Set<UserId> = [chatClient.currentUserId, someOtherUserI
 
 let controller = chatClient.channelController(createDirectMessageChannelWith: newChannelMemberIds)
 
-// At this point, the channel is not created yet, but you can use the `controller` already. 
+// At this point, the channel does not exist created yet, but you can use the `controller` already. 
 //
 // This is handy for optimistic UI updates. You can already show the chat UI to the user while
-// the channel is being created. The message sending UI should be disabled until `controller`'s state 
+// the channel is being created. The message sending UI should be disabled until the `controller`'s state 
 // changes to `remoteDataFetched`. 
 // 
 // If there are some existing messages between the current user and `someOtherUser`, they will
@@ -559,6 +559,6 @@ WIP
 
 ## Under the Hood
 
-This section contains additional information about the SDK which might help you use it in the best possible way. However, for the majority of use cases, you don't need to know such details to successfully use it in your project.
+This section contains additional information about the SDK, which might help you use it best. However, you don't need to know such details for most use cases to use it in your project successfully.
 
 WIP
