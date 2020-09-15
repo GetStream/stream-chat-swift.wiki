@@ -3,36 +3,32 @@ This cheat sheet provides additional information to the official [Low Level Clie
 
 #### Summary 
 
-  - [Chat Client](#chat-client)
-    - [Creating a New Instance of Chat Client](#section-id-5)
-    - [How Many ChatClient Instances Do I Need?](#section-id-46)
-  - [User](#section-id-55)
-    - [Setting the current user](#section-id-57)
-    - [Logging out](#section-id-96)
-  - [Channel List](#section-id-127)
-    - [Getting the Channels with the Current User as Member](#section-id-129)
-  - [Channel](#section-id-232)
-    - [Getting Messages in the Channel](#section-id-234)
-    - [Creating a new Channel](#section-id-337)
-    - [Creating a new 1-1 Channel](#section-id-371)
-  - [Messages](#section-id-402)
-    - [Sending a Message](#section-id-404)
-    - [Deleting a Message](#section-id-443)
-    - [Editing a Message](#section-id-484)
-  - [Working with Custom Extra Data](#section-id-522)
-  - [Under the Hood](#section-id-524)
-  
+* [Chat Client](#chat-client)
+    * [Creating a New Instance of Chat Client](#creating-a-new-instance-of-chat-client)
+    * [How Many ChatClient Instances Do I Need?](#how-many-chatclient-instances-do-i-need)
+* [User](#user)
+    * [Setting the current user](#setting-the-current-user)
+    * [Logging out](#logging-out)
+* [Channel List](#channel-list)
+    * [Getting the Channels with the Current User as Member](#getting-the-channels-with-the-current-user-as-member)
+* [Channel](#channel)
+    * [Getting Messages in the Channel](#getting-messages-in-the-channel)
+    * [Creating a new Channel](#creating-a-new-channel)
+    * [Creating a new 1-1 Channel](#creating-a-new-1-1-channel)
+* [Messages](#messages)
+    * [Sending a Message](#sending-a-message)
+    * [Deleting a Message](#deleting-a-message)
+    * [Editing a Message](#editing-a-message)
+* [Working with Custom Extra Data](#working-with-custom-extra-data)
+* [Under the Hood](#under-the-hood)
+
 ---
 
 Didn't find what you were looking for? Open an [issue in our repo](https://github.com/GetStream/stream-chat-swift/issues) and suggest a new topic!
 
 ---
 
-<div id="section-id-3"/>
-
 ## Chat Client
-
-<div id="section-id-5"/>
 
 ### Creating a New Instance of Chat Client
 
@@ -73,10 +69,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 
-
-
-<div id="section-id-46"/>
-
 ### How Many `ChatClient` Instances Do I Need?
 
 For the absolute majority of use cases, one instance of `Client` object is needed for an app. 
@@ -86,11 +78,7 @@ For the absolute majority of use cases, one instance of `Client` object is neede
 - You want to simultaneously show the same content as seen for different kinds of users. For example, the left window for an admin user, the right window for an anonymous user. In this case, it's recommended to always use `isLocalStorageEnabled = false` configuration.
 
 
-<div id="section-id-55"/>
-
 ## User
-
-<div id="section-id-57"/>
 
 ### Setting the current user
 
@@ -131,8 +119,6 @@ chatClient.currentUserController()
 ```
 
 
-<div id="section-id-96"/>
-
 ### Logging out
 
 It's not possible to log out a user because the `Client` instance must always have a user assigned. 
@@ -164,11 +150,7 @@ chatClient.currentUserController().connect { error in
 }
 ```
 
-<div id="section-id-127"/>
-
 ## Channel List
-
-<div id="section-id-129"/>
 
 ### Getting the Channels with the Current User as Member
 
@@ -279,11 +261,7 @@ let view = ChannelListView(channelListController: channelListController)
 ```
 
 
-<div id="section-id-232"/>
-
 ## Channel
-
-<div id="section-id-234"/>
 
 ### Getting Messages in the Channel
 
@@ -388,8 +366,6 @@ let view = ChannelView(channelController: channelController)
 
 ```
 
-<div id="section-id-337"/>
-
 ### Creating a new Channel
 
 You can create a new channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
@@ -424,8 +400,6 @@ controller.synchronize { error in
 } 
 ```
 
-<div id="section-id-371"/>
-
 ### Creating a new 1-1 Channel
 
 Direct messaging channels derived their `ChannelId` automatically from their members. You can create a new 1-1 channel by creating a `ChannelController` for it and calling `synchronize { error in ... }`. Once the completion block of `synchronize` is called, and the provided `error` is `nil`, the channel has been successfully created.
@@ -457,11 +431,7 @@ controller.synchronize { error in
 ```
 
 
-<div id="section-id-402"/>
-
 ## Messages
-
-<div id="section-id-404"/>
 
 ### Sending a Message
 
@@ -502,7 +472,6 @@ class MyChannelViewController: UIViewController {
 ```
 
 
-<div id="section-id-443"/>
 
 ### Deleting a Message
 
@@ -545,7 +514,6 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
-<div id="section-id-484"/>
 
 ### Editing a Message
 
@@ -585,13 +553,9 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
-<div id="section-id-522"/>
-
 ## Working with Custom Extra Data
 
 WIP
-
-<div id="section-id-524"/>
 
 ## Under the Hood
 
