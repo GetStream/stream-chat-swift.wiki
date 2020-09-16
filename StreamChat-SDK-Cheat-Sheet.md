@@ -19,7 +19,9 @@ This cheat sheet provides additional information to the official [StreamChat SDK
     * [Sending a Message](#sending-a-message)
     * [Deleting a Message](#deleting-a-message)
     * [Editing a Message](#editing-a-message)
-* [Working with Custom Extra Data](#working-with-custom-extra-data)
+* [Working with Extra Data](#working-with-extra-data)
+    * [What is Extra Data](#what-is-extra-data)
+    * [Defining Custom Extra Data](#defining-custom-extra-data)
 * [Under the Hood](#under-the-hood)
 
 ---
@@ -553,9 +555,98 @@ class MyChannelViewController: UIViewController {
 }
 ```
 
-## Working with Custom Extra Data
+## Working with Extra Data
 
-WIP
+### What is Extra Data
+
+You can add additional (extra) data to certain entities in the chat system. At the moment, extra data is supported for `ChatUser`, `ChatChannel`, and `ChatMessage`.
+
+The extra data types are defined using the `ExtraDataTypes` protocol the `ChatClient` and other types are generic over. Here you can see the protocol declaration including the default extra data types for the mentioned entities:
+
+```swift
+public protocol ExtraDataTypes {
+    associatedtype User: UserExtraData = NameAndImageExtraData
+    associatedtype Message: MessageExtraData = NoExtraData
+    associatedtype Channel: ChannelExtraData = NameAndImageExtraData
+}
+
+/// A concrete implementation of `ExtraDataTypes` with the default values.
+public struct DefaultExtraDataTypes: ExtraDataTypes {}
+
+class _ChatClient<ExtraData: ExtraDataTypes> { ... }
+
+```
+
+To make working with generic types more convenient, we expose several typealiases. This way, the underlying extra data complexity of generic types is hidden, while the whole system stays compile-time safe. 
+
+```swift
+/// A convenience typealias for `ChatClient` with the default data types.
+public typealias ChatClient = _ChatClient<DefaultDataTypes>
+
+/// A convenience typealias for `ChatUser` with the default data types.
+public typealias ChatUser = _ChatUser<DefaultDataTypes.User>
+
+/// A convenience typealias for `ChatChannel` with the default data types.
+public typealias ChatChannel = _Chatchannel<DefaultDataTypes>
+
+...
+
+```
+
+**Important ⚠️: If the name of the type has the `_` prefix, it's not meant to be used directly. You should rather use the convenience typealias without the prefix.**
+
+### Defining Custom Extra Data
+
+Changing the default extra data types with your custom ones is any easy process with just a couple easy of steps.
+
+For example, let's say you want to replace the default `NameAndImageExtraData` of `ChatChannel` with your custom `NameAndColorExtraData`:
+
+**1. Define your custom Channel extra data type**
+
+Your custom data type must conform to `ChannelExtraData` protocol. The protocol has two requirements: the type must be codeable, and it must expose a static `defaultValue` variable.
+
+```swift
+/// Your custom ChatChannel extra data type
+struct NameAndColorExtraData: ChannelExtraData {
+    
+    /// The value which is used when decoding the custom data type fails.
+    static var defaultValue = NameAndColorExtraData(name: "Unknown", colorName: nil)
+    
+    let name: String
+    let colorName: String?
+}
+```
+
+**2. Use the type in your custom implementation of `ExtraDataTypes`**
+
+```swift
+/// Custom implementation of `ExtraDataTypes` with `NameAndColorExtraData`
+enum MyCustomExtraData: ExtraDataTypes {
+    typealias Channel = NameAndColorExtraData
+
+    // Note: Unless you specify other custom data types, the default data types are used.
+}
+```
+
+**3. Define the following typealiases in your module**
+
+You need to define the convenience typealiases yourself in the module where you use `StreamChat`. You can just copy&paste the snippet below, and replace `MyCustomExtraData` with the type defined in step 2.
+
+```swift
+import StreamChat
+
+typealias ChatClient = _ChatClient<MyCustomExtraData>
+
+typealias ChatUser = _ChatUser<MyCustomExtraData.User>
+typealias ChatChannel = _ChatChannel<MyCustomExtraData> 
+typealias ChatMessage = _ChatMessage<MyCustomExtraData> 
+
+typealias ChannelListController = _ChannelListController<MyCustomExtraData>
+typealias ChannelController = _ChannelController<MyCustomExtraData>
+
+... TBD
+
+```
 
 ## Under the Hood
 
