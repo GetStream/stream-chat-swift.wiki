@@ -595,7 +595,7 @@ public typealias ChatChannel = _Chatchannel<DefaultDataTypes>
 
 ---
 
-⚠️ **Important: ** If the name of the type has the `_` prefix, it's not meant to be used directly. You should rather use the convenience typealias without the prefix.
+⚠️ **Important:** If the name of the type has the `_` prefix, it's not meant to be used directly. You should rather use the convenience typealias without the prefix.
 
 ---
 
