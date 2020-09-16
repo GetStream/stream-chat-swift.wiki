@@ -447,7 +447,7 @@ Sending a new message to a channel has several phases.
                                     └─▶   `sendingFailed`                                                         
 ```
 
-This makes it possible to update your UI with the new message immediately without blocking the UI.
+This behavior makes it possible to update your UI with the new message immediately without blocking the UI.
 
 ```swift
 class MyChannelViewController: UIViewController {
@@ -529,7 +529,7 @@ Editing a message has several phases.
                                     └─▶   `syncingFailed`                                                         
 ```
 
-This makes it possible to update your UI with the updated message immediately without blocking the UI.
+This behavior makes it possible to update your UI with the updated message immediately without blocking the UI.
 
 ```swift
 class MyChannelViewController: UIViewController {
@@ -559,7 +559,7 @@ class MyChannelViewController: UIViewController {
 
 ### What is Extra Data
 
-You can add additional (extra) data to certain entities in the chat system. At the moment, extra data is supported for `ChatUser`, `ChatChannel`, and `ChatMessage`.
+You can add additional (extra) data to entities in the chat system. For now, you can add extra data to `ChatUser`, `ChatChannel`, and `ChatMessage`.
 
 The extra data types are defined using the `ExtraDataTypes` protocol the `ChatClient` and other types are generic over. Here you can see the protocol declaration including the default extra data types for the mentioned entities:
 
@@ -577,7 +577,7 @@ class _ChatClient<ExtraData: ExtraDataTypes> { ... }
 
 ```
 
-To make working with generic types more convenient, we expose several typealiases. This way, the underlying extra data complexity of generic types is hidden, while the whole system stays compile-time safe. 
+To make working with generic types more convenient, we expose several typealiases. This way, generic types' underlying extra data complexity is hidden, while the whole system stays safe at compile-time. 
 
 ```swift
 /// A convenience typealias for `ChatClient` with the default data types.
@@ -595,25 +595,25 @@ public typealias ChatChannel = _Chatchannel<DefaultDataTypes>
 
 ---
 
-⚠️ **Important:** If the name of the type has the `_` prefix, it's not meant to be used directly. You should rather use the convenience typealias without the prefix.
+⚠️ **Important:** If the name of the type has the `_` prefix, it's not meant to be used directly. You should instead use the convenience typealias without the prefix.
 
 ---
 
 ### Defining Custom Extra Data
 
-Changing the default extra data types with your custom ones is any easy process with just a couple easy of steps.
+Changing the default extra data types with your custom types is easy and takes a couple of easy steps.
 
 For example, let's say you want to replace the default `NameAndImageExtraData` of `ChatChannel` with your custom `NameAndColorExtraData`:
 
 **1. Define your custom Channel extra data type**
 
-Your custom data type must conform to `ChannelExtraData` protocol. The protocol has two requirements: the type must be codable, and it must expose a static `defaultValue` variable.
+Your custom data type must conform to the `ChannelExtraData` protocol. The protocol has two requirements: the type must be codable, and it must expose a static `defaultValue` variable.
 
 ```swift
 /// Your custom ChatChannel extra data type
 struct NameAndColorExtraData: ChannelExtraData {
     
-    /// The value which is used when decoding the custom data type fails.
+    /// The value used when decoding the custom data type fails.
     static var defaultValue = NameAndColorExtraData(name: "Unknown", colorName: nil)
     
     let name: String
@@ -634,7 +634,7 @@ enum MyCustomExtraData: ExtraDataTypes {
 
 **3. Define the following typealiases in your module**
 
-You need to define the convenience typealiases yourself in the module where you use `StreamChat`. You can just copy&paste the snippet below, and replace `MyCustomExtraData` with the type defined in step 2.
+You should define the convenience typealiases in the module where you use `StreamChat`. You can copy&paste the snippet below, and replace `MyCustomExtraData` with the type defined in step 2.
 
 ```swift
 import StreamChat
