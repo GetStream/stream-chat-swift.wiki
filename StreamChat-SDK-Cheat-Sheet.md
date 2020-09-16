@@ -607,7 +607,7 @@ For example, let's say you want to replace the default `NameAndImageExtraData` o
 
 **1. Define your custom Channel extra data type**
 
-Your custom data type must conform to `ChannelExtraData` protocol. The protocol has two requirements: the type must be codeable, and it must expose a static `defaultValue` variable.
+Your custom data type must conform to `ChannelExtraData` protocol. The protocol has two requirements: the type must be codable, and it must expose a static `defaultValue` variable.
 
 ```swift
 /// Your custom ChatChannel extra data type
