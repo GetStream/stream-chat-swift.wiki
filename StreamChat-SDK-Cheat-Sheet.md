@@ -113,7 +113,7 @@ let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(stri
 // a guest user doesn't need an access token
 
 chatClient.currentUserController()
-    .setUser(userId: currentUserId, userExtraData: extraData) { error in 
+    .setGuestUser(userId: currentUserId, userExtraData: extraData) { error in 
        if error == nil {
            // user successfully set
        }
