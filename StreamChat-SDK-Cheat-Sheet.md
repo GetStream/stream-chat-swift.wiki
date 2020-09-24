@@ -639,19 +639,22 @@ You should define the convenience typealiases in the module where you use `Strea
 ```swift
 import StreamChat
 
-typealias ChatClient = _ChatClient<MyCustomExtraData>
+// Change this typealias to your custom data types
+typealias CustomExtraDataTypes = 👉 Your_Custom_Data_Type_Here 👈
 
-typealias ChatUser = _ChatUser<MyCustomExtraData.User>
-typealias CurrentChatUser = _CurrentChatUser<MyCustomExtraData.User>
-typealias ChatChannel = _ChatChannel<MyCustomExtraData> 
-typealias ChatChannelRead = _ChatChannelRead<MyCustomExtraData>
-typealias ChatChannelMember = _ChatChannelMember< MyCustomExtraData >
-typealias ChatMessage = _ChatMessage<MyCustomExtraData> 
+typealias ChatClient = _ChatClient<CustomExtraDataTypes>
 
-typealias CurrentChatUserController = _CurrentChatUserController<MyCustomExtraData>
-typealias ChatChannelListController = _ChatChannelListController<MyCustomExtraData>
-typealias ChatChannelController = _ChatChannelController<MyCustomExtraData>
-typealias ChatMessageController = _ChatMessageController<MyCustomExtraData>
+typealias ChatUser = _ChatUser<CustomExtraDataTypes.User>
+typealias CurrentChatUser = _CurrentChatUser<CustomExtraDataTypes.User>
+typealias ChatChannel = _ChatChannel<CustomExtraDataTypes> 
+typealias ChatChannelRead = _ChatChannelRead<CustomExtraDataTypes>
+typealias ChatChannelMember = _ChatChannelMember<CustomExtraDataTypes>
+typealias ChatMessage = _ChatMessage<CustomExtraDataTypes> 
+
+typealias CurrentChatUserController = _CurrentChatUserController<CustomExtraDataTypes>
+typealias ChatChannelListController = _ChatChannelListController<CustomExtraDataTypes>
+typealias ChatChannelController = _ChatChannelController<CustomExtraDataTypes>
+typealias ChatMessageController = _ChatMessageController<CustomExtraDataTypes>
 
 ```
 
