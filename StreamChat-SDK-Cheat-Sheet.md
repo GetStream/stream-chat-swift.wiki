@@ -642,7 +642,10 @@ import StreamChat
 typealias ChatClient = _ChatClient<MyCustomExtraData>
 
 typealias ChatUser = _ChatUser<MyCustomExtraData.User>
+typealias CurrentChatUser = _CurrentChatUser<MyCustomExtraData.User>
 typealias ChatChannel = _ChatChannel<MyCustomExtraData> 
+typealias ChatChannelRead = _ChatChannelRead<MyCustomExtraData>
+typealias ChatChannelMember = _ChatChannelMember< MyCustomExtraData >
 typealias ChatMessage = _ChatMessage<MyCustomExtraData> 
 
 typealias ChannelListController = _ChannelListController<MyCustomExtraData>
