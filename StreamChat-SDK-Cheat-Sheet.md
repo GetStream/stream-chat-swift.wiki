@@ -648,10 +648,10 @@ typealias ChatChannelRead = _ChatChannelRead<MyCustomExtraData>
 typealias ChatChannelMember = _ChatChannelMember< MyCustomExtraData >
 typealias ChatMessage = _ChatMessage<MyCustomExtraData> 
 
-typealias ChannelListController = _ChannelListController<MyCustomExtraData>
-typealias ChannelController = _ChannelController<MyCustomExtraData>
-
-... TBD
+typealias CurrentChatUserController = _CurrentChatUserController<MyCustomExtraData>
+typealias ChatChannelListController = _ChatChannelListController<MyCustomExtraData>
+typealias ChatChannelController = _ChatChannelController<MyCustomExtraData>
+typealias ChatMessageController = _ChatMessageController<MyCustomExtraData>
 
 ```
 
