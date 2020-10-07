@@ -25,6 +25,19 @@ Used to get a list of all users in the chat app. You can also specify `UserListQ
 
 &nbsp;
 
+#### `ChatChannelListController`
+Used to get a list of all channels in the app matching the provided `ChannelListQuery`. Supports pagination.
+
+*Typical usage:* Show a list of channels (the main page of most chat apps)
+&nbsp;
+
+#### `ChatChannelController`
+Used for operations related to a channel, like getting all messages, sending new messages, but also adding/removing members or editing the channel details and deleting it.
+
+*Typical usage:* Messages screen, channel quick actions ("Delete channel", etc.
+
+&nbsp;
+
 #### `ChatChannelMemberController`
 Used for operations related to a member of a channel, like banning, getting member info, and observing its changes.
 
