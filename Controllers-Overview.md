@@ -7,7 +7,7 @@ This page contains a list of all available controllers withing `StreamChat`, inc
 #### `CurrentChatUserController`
 Used for operations related to the current user, like setting the current user, observing its changes, observing a connection status of the system, etc.
 
-*Typical usage:* Current user profile screen, a log-in screen, connection status banned (connecting/connected), ...
+*Typical usage:* Current user profile screen, a log-in screen, connection status banner (connecting/connected), ...
 
 &nbsp;
 
