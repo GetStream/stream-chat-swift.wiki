@@ -1,5 +1,3 @@
-# StreamChat Controllers Overview
-
 This page contains a list of all available controllers within `StreamChat`, including their short description and typical use-cases.
 
 ---
