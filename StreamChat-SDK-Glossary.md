@@ -4,7 +4,7 @@ A list of names and terms used in the framework and documentation.
 
 - **CurrentUser:** A user entity that is currently signed-in. Users can't be created directly from the Swift SDK. Your backend service which should provide the Swift SDK with a token to authenticate the current user with.
 
-- **Channel:** A channel contains messages, a list of people that are watching the channel, and optionally a list of members (for private conversations).
+- **Channel:** A channel contains messages, a list of people that are watching the channel, and optionally a list of members (for private conversations). In other words - when you open a messaging the app, the various conversations you see there are "channels". A channel can be a private conversation between two users or a public live-stream-like channel with thousands of members.
 
 - **Member:** A member is a user that belongs to specific a channel. It contains some additional information about the channel membership. One "user" entity can be represented as multiple "member" entities in various channels.
 
