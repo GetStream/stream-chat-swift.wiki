@@ -648,7 +648,7 @@ typealias ChatUser = _ChatUser<CustomExtraDataTypes.User>
 typealias CurrentChatUser = _CurrentChatUser<CustomExtraDataTypes.User>
 typealias ChatChannel = _ChatChannel<CustomExtraDataTypes> 
 typealias ChatChannelRead = _ChatChannelRead<CustomExtraDataTypes>
-typealias ChatChannelMember = _ChatChannelMember<CustomExtraDataTypes>
+typealias ChatChannelMember = _ChatChannelMember<CustomExtraDataTypes.User>
 typealias ChatMessage = _ChatMessage<CustomExtraDataTypes> 
 
 typealias CurrentChatUserController = _CurrentChatUserController<CustomExtraDataTypes>
