@@ -1,3 +1,9 @@
+---
+
+⚠️ This Wiki contains WIP documentation for the version 3 of Stream chat SDK. For the documentation of the last stable version, visit our [website](https://getstream.io/chat/docs/ios_installation/?language=js). ⚠️
+
+---
+
 # `StreamChat` Documentation
 
 **⚠️ Important:** `StreamChat` is a low-level client for the Stream chat service and is meant to be used when you want to build a fully custom UI. For the majority of common use cases, using `StreamChatUI` is preferable.
