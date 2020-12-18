@@ -57,3 +57,10 @@ Used for operations related to a message, like deleting the message, adding reac
 *Typical usage:* Message detail screen, quick actions on a message ("Add Reaction"), ...
 
 &nbsp;
+
+#### `ChatUserSearchController`
+Used for performing a full-text search in available users by their name and id.
+
+*Typical usage:* User mention suggestion, add to channel suggestion, search users screen, ...
+
+&nbsp;
