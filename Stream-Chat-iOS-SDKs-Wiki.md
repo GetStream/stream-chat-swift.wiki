@@ -2,8 +2,6 @@
 
 **⚠️ Important:** `StreamChat` is a low-level client for the Stream chat service and is meant to be used when you want to build a fully custom UI. For the majority of common use cases, using `StreamChatUI` is preferable.
 
----
-
 ### Quick links:
 
 - [**Cheat Sheet**](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet) Real-world code examples showcasing the usage of the SDK.
