@@ -1,1 +1,0 @@
-Our wiki has been moved to [Official API Docs](https://getstream.io/chat/docs/), under "iOS" section
