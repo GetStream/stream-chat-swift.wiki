@@ -100,7 +100,33 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 | ![Chat UI with default tint color](blue-tint.png)  | ![Chat UI with pink tint color](pink-tint.png)  |
 
 ### Changing Appearance
-_`View.defaultAppearance.addRule { }`_
+
+`StreamChatUI` offers a simple way of customizing the default appearance of almost every UI element using the `DefaultAppearance` protocol. Elements conforming to this protocol expose the `defaultAppearance` property which allows adding custom appearance rules.
+
+For example, this is the default appearance of the list of channels:
+
+![Channel list default appearance](default-appearance-1.png)
+
+We can easily change the appearance of the channel list items using the `defaultAppearance` API:
+```swift
+var uiConfig = UIConfig<DefaultExtraData>.default
+uiConfig.channelList.channelListItemView.defaultAppearance.addRule {
+    $0.backgroundColor = UIColor.yellow.withAlphaComponent(0.2)
+    $0.titleLabel.textColor = .darkGray
+}
+```
+
+![Channel list adjusted appearance](default-appearance-2.png)
+
+The unread count indicator now seems quite off. We can change its color, too:
+```swift
+uiConfig.channelList.channelListItemSubviews.unreadCountView.defaultAppearance.addRule {
+    $0.backgroundColor = .darkGray
+}
+```
+
+![Channel list adjusted appearance](default-appearance-3.png)
+
 
 ### Changing Layout
 _Subclassing + UIConfig injecting_
