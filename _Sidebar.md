@@ -7,7 +7,7 @@
 
 # StreamChatUI
 - [[UI Cheat Sheet]]
-- [[Components Overview]]
+- [[UI Components Overview]]
 - [[UI Glossary]]
 
 # Development
