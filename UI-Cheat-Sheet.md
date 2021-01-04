@@ -177,7 +177,7 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
 }
 ```
 
-| Without `mood`  | With `mood` |
+| Before  | After |
 | ------------- | ------------- |
 | ![No author mood](change-layout-mood-no.png)  | ![Author mood on](change-layout-mood-on.png)  |
 
