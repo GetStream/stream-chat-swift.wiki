@@ -212,7 +212,7 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
     // 2. Override `setUpLayout`.
     override func setUpLayout() {
         // Ignore `super.setUpLayout()` implementation and provide the brand new one
-        // that ignore all subviews instead a single one.
+        // that adds only `timestampLabel` to UI-component view hierarchy.
         NSLayoutConstraint.activate([
             timestampLabel.leadingAnchor.constraint(equalTo: leadingAnchor),
             timestampLabel.trailingAnchor.constraint(equalTo: trailingAnchor),
