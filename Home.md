@@ -14,9 +14,12 @@
 - [**Controller Overview**](https://github.com/GetStream/stream-chat-swift/wiki/Controllers-Overview) This page contains a list of all available controllers within StreamChat, including their short description and typical use-cases.
 - [**Glossary**](https://github.com/GetStream/stream-chat-swift/wiki/Glossary) A list of names and terms used in the framework and documentation.
 
-
 <p>&nbsp;</p>
 
 # `StreamChatUI` Documentation
 
-WIP
+### Quick links:
+
+- [[UI Cheat Sheet]] Real-world code examples showcasing the usage of the SDK.
+- [[UI Components Overview]] This page contains a list of all available UI components within StreamChatUI, including their short description and typical use-cases.
+- [[UI Glossary]] A list of names and terms used in the framework and documentation.
