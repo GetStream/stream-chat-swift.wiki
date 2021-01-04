@@ -81,7 +81,23 @@ show(chatChannelVC, sender: self)
 ## Customizing views
 
 ### Changing Main Color
-`tintColor`
+
+If suitable, UI elements respect `UIView.tintColor` as the main (brand) color. The current `tintColor` depends on the tint color of the view hierarchy the UI element is presented on.
+
+For example, by changing the tint color of the `UIWindow` of the app, you can easily modify the brand color of the whole chat UI:
+
+```swift
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let scene = scene as? UIWindowScene else { return }
+        scene.windows.forEach { $0.tintColor = .systemPink }
+    }
+}
+```
+
+| default `tintColor`  | `tintColor = .systemPink` |
+| ------------- | ------------- |
+| ![Chat UI with default tint color](blue-tint.png)  | ![Chat UI with pink tint color](pink-tint.png)  |
 
 ### Changing Appearance
 _`View.defaultAppearance.addRule { }`_
