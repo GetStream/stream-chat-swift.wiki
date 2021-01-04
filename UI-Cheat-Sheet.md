@@ -29,6 +29,9 @@ _`View.defaultAppearance.addRule { }`_
 ### Changing Layout
 _Subclassing + UIConfig injecting_
 
+Bla bla bla
+Now we need to inject our new class into UIConfig.
+
 ### Injecting Custom Subclass
 _Very similar to the above_
 
