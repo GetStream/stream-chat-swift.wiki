@@ -245,7 +245,50 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```
 
 ### Injecting Custom Subclass
-_Very similar to the above_
+You can change UI behavior or add new elements by subclassing  `StreamChatUI` views and injecting them in `UIConfig`.
+
+For example, this user really loves ducks and has bad time without them.
+
+Let's help him, by showing 🦆 near message view if it contains "duck" word.
+To achive this we would subclass `ChatMessageContentView` 
+```swift
+class DuckBubbleView<ExtraData: ExtraDataTypes>: ChatMessageContentView<ExtraData> {
+    lazy var duckView: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = "🦆"
+        label.font = .systemFont(ofSize: 60)
+        return label
+    }()
+
+    var incomingMessageConstraint: NSLayoutConstraint?
+    var outgoingMessageConstraint: NSLayoutConstraint?
+
+    override func setUpLayout() {
+        super.setUpLayout()
+        addSubview(duckView)
+        duckView.centerYAnchor.constraint(equalTo: messageBubbleView.bottomAnchor).isActive = true
+
+        incomingMessageConstraint = duckView.centerXAnchor.constraint(equalTo: trailingAnchor)
+        outgoingMessageConstraint = duckView.centerXAnchor.constraint(equalTo: leadingAnchor)
+    }
+
+    override func updateContent() {
+        super.updateContent()
+        let isOutgoing = message?.isSentByCurrentUser ?? false
+        incomingMessageConstraint?.isActive = !isOutgoing
+        outgoingMessageConstraint?.isActive = isOutgoing
+
+        let isDuckInIt = message?.text.contains("duck") ?? false
+        duckView.isHidden = !isDuckInIt
+    }
+}
+```
+
+Now to teach `StreamChatUI` sdk to use our 🦆 view, pass it inside `UIConfig`
+```swift
+UIConfig<DefaultExtraData>.default.messageList.messageContentView = DuckBubbleView.self
+```
 
 
 
