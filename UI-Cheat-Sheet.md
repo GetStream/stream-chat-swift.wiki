@@ -14,8 +14,68 @@ Didn't find what you were looking for? Open an [issue in our repo](https://githu
 ## Setup
 
 ### Integrating with `StreamChat`
-_explaing the relationship between LLC and UI, and the idea of injecting LLC controllers to views_
-add links to LLC cheat sheet with how to set up client, etc...
+`StreamChat` is the backbone powering the `StreamChatUI`. UI SDK offers flexible components able to display data provided by `StreamChat`.
+
+In short, using `StreamChatUI` can be summarized as: create the UI component, inject the necessary `StreamChat` controller and use it. Below we will look at examples of displaying a list of chats (channels) and a single chat (channel) in detail.
+
+#### Displaying the list of Channels
+Displaying the list of Channels a user belongs to can be summarized in 5 steps:
+- Create the `ChatClient` instance (outlined [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#creating-a-new-instance-of-chat-client))
+- Set your user to login (outlined [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#setting-the-current-user))
+- Create the `ChatChannelListVC`:
+```swift
+let channelList = ChatChannelListVC<DefaultExtraData>()
+```
+> For explanation about what `DefaultExtraData` is, check [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
+- Pass a `ChatChannelListController` instance to `channelList`:
+```swift
+let channelListController = chatClient
+    .channelListController(
+        query: ChannelListQuery(
+            filter: .containMembers(
+                userIds: [chatClient.currentUserId]
+            )
+        )
+    )
+channelList.controller = channelListController
+```
+- Embed the `channelList` into a `UINavigationController` and present:
+```swift
+let navigationController = UINavigationController(rootViewController: channelList)
+// Your logic for presenting `navigationController`, for example:
+UIView.transition(with: view.window!,
+                  duration: 0.5,
+                  options: .transitionFlipFromLeft,
+                  animations: {
+                    self.view.window?.rootViewController = navigation
+                  })
+```
+> Using a `UINavigationController` is not required but strongly recommended. If you don't want to use a Navigation Controller, you'd need to subcass `ChatChannelListRouter`, override `func openChat` and implement your logic for showing the chat. This is explained [here](link-to-UIConfig-part).
+
+`ChatChannelListController` will take care of opening individual channels from this point.
+
+To reiterate, the process is similar for nearly all UI components `StreamChatUI` SDK provides: create the component, inject the necessary `StreamChat` controller and use it.
+
+#### Displaying a single chat (Channel)
+If we want to display a single chat, we can do so as:
+- Create the `ChatClient` instance (outlined [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#creating-a-new-instance-of-chat-client))
+- Set your user to login (outlined [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#setting-the-current-user))
+- Create the `ChatChannelVC` instance:
+```swift
+let chatChannelVC = ChatChannelVC<DefaultExtraData>()
+```
+> For explanation about what `DefaultExtraData` is, check [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
+- Pass a `ChatChannelController` instance to `chatChannelVC`:
+```swift
+let channelController = chatClient.channelController(for: .init(type: .messaging, id: "general"))
+chatChannelVC.channelController = channelController
+```
+> If the passed Channel does not exist on backend, it will be created after VC is presented.
+- Present `chatChannelVC`:
+```swift
+// Your logic for presenting `chatChannelVC`, for example:
+show(chatChannelVC, sender: self)
+```
 
 
 ## Customizing views
