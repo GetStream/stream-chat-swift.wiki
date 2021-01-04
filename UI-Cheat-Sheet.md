@@ -248,6 +248,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 You can change UI behavior or add new elements by subclassing  `StreamChatUI` views and injecting them in `UIConfig`.
 
 For example, this user really loves ducks and has bad time without them.
+![User sad without duck](sad_duck.png)
 
 Let's help him, by showing 🦆 near message view if it contains "duck" word.
 To achive this we would subclass `ChatMessageContentView` 
@@ -289,6 +290,5 @@ Now to teach `StreamChatUI` sdk to use our 🦆 view, pass it inside `UIConfig`
 ```swift
 UIConfig<DefaultExtraData>.default.messageList.messageContentView = DuckBubbleView.self
 ```
-
-
+![User now happy with duck](happy_duck.png)
 
