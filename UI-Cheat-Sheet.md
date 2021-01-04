@@ -127,12 +127,122 @@ uiConfig.channelList.channelListItemSubviews.unreadCountView.defaultAppearance.a
 
 ![Channel list adjusted appearance](default-appearance-3.png)
 
-
 ### Changing Layout
-_Subclassing + UIConfig injecting_
 
-Bla bla bla
-Now we need to inject our new class into UIConfig.
+It is possible to adjust/customize the layout of any UI component in the following ways:
+* add a new subview
+* remove the existed subview
+* change spacing/margins/relative subviews arrangement
+
+All the customizations can be done in **3** steps:
+1. Create a subclass of the UI component
+2. Override `setUpLayout` and apply custom layout
+3. Inject created subclass via `UIConfig`
+
+### How to add a new subview to the UI component
+
+This type of customization is especially useful when working with custom extra-data. 
+> Read more about `ExtraData` [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
+
+Whenever custom extra data contains the information that should be shown inside the UI component, it can be subclassed and extended with the new subview:
+
+```swift
+struct MyExtraData: ExtraDataTypes {
+    struct Message: MessageExtraData {
+        static let defaultValue = Self(authorWasInGoodMood: true)
+
+        let authorWasInGoodMood: Bool
+    }
+}
+
+// 1. Create custom UI component subclass.
+class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
+
+    // 2. Declare new subview.
+    let moodLabel = UILabel()
+
+    // 3. Override `setUpLayout` and add the new subview to the hierarchy.
+    override func setUpLayout() {
+        // Use base implementation.
+        super.setUpLayout()
+        // But also extend it with the new subview.
+        stack.addArrangedSubview(moodLabel)
+    }
+
+    // 4. Override `updateContent` and provide data for the new subview.
+    override func updateContent() {
+        // Use base implementation.
+        super.updateContent()
+        // But also provide data for the new subview.
+        moodLabel.text = message?.authorWasInGoodMood == true ? ":)" : ":("
+    }
+}
+```
+
+### How to change the spacing and/or relative subviews arrangement for the UI component
+
+```swift
+// 1. Create custom UI component subclass.
+class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
+    // 2. Override `setUpLayout` and provide custom subviews arrangement.
+    override func setUpLayout() {
+        // Change subviews arrangement.
+        stack.addArrangedSubview(timestampLabel)
+        stack.addArrangedSubview(currentUserVisabilityIndicator)
+        addSubview(stack)
+
+        // Pin container to layout margins instead of edges.
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: layoutMarginsGuide.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: layoutMarginsGuide.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: layoutMarginsGuide.bottomAnchor)
+        ])
+    }
+}
+```
+
+### How to exclude existed subview from the UI component
+
+```swift
+// 1. Create custom UI component subclass.
+class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
+    // 2. Override `setUpLayout`.
+    override func setUpLayout() {
+        // Ignore `super.setUpLayout()` implementation and provide the brand new one
+        // that ignore all subviews instead a single one.
+        NSLayoutConstraint.activate([
+            timestampLabel.leadingAnchor.constraint(equalTo: layoutMarginsGuide.leadingAnchor),
+            timestampLabel.trailingAnchor.constraint(equalTo: layoutMarginsGuide.trailingAnchor),
+            timestampLabel.topAnchor.constraint(equalTo: layoutMarginsGuide.topAnchor),
+            timestampLabel.bottomAnchor.constraint(equalTo: layoutMarginsGuide.bottomAnchor)
+        ])
+    }
+}
+```
+
+## How to inject created subclass via UIConfig
+
+`UIConfig<ExtraData>.default` is used to inject custom UI component types. 
+
+Once the new type is injected it will is used instead of base UI component.
+
+In most cases the type injection should be done once and the `application(_, didFinishLaunchingWithOptions)` is the right place for it:
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    // Override point for customization after application launch.
+
+    UIConfig<MyExtraData>
+        .default
+        .messageList
+        .messageContentSubviews
+        .attachmentSubviews
+        .giphyBadgeView = MyGiphyBadge.self
+
+    return true
+}
+```
 
 ### Injecting Custom Subclass
 _Very similar to the above_
