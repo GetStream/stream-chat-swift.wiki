@@ -1,7 +1,7 @@
 
 This cheat sheet provides additional information on how to use `StreamChatUI` SDK. It offers rich code snippets, detailed explanations, and commentary on the provided solutions.
 
-#### Summary 
+#### Summary
 
 TBD
 
@@ -141,10 +141,8 @@ All the customizations can be done in **3** steps:
 
 ### How to add a new subview to the UI component
 
-This type of customization is especially useful when working with custom extra-data. 
+This type of customization is especially useful when working with custom extra-data. Whenever custom extra data contains the information that should be shown inside the UI component, it can be subclassed and extended with the new subview.
 > Read more about `ExtraData` [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
-
-Whenever custom extra data contains the information that should be shown inside the UI component, it can be subclassed and extended with the new subview:
 
 ```swift
 struct MyExtraData: ExtraDataTypes {
@@ -174,10 +172,14 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
         // Use base implementation.
         super.updateContent()
         // But also provide data for the new subview.
-        moodLabel.text = message?.authorWasInGoodMood == true ? ":)" : ":("
+        moodLabel.text = message?.authorWasInGoodMood == true ? "😃" : "😞"
     }
 }
 ```
+
+| Without `mood`  | With `mood` |
+| ------------- | ------------- |
+| ![No author mood](change-layout-mood-no.png)  | ![Author mood on](change-layout-mood-on.png)  |
 
 ### How to change the spacing and/or relative subviews arrangement for the UI component
 
@@ -212,10 +214,10 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
         // Ignore `super.setUpLayout()` implementation and provide the brand new one
         // that ignore all subviews instead a single one.
         NSLayoutConstraint.activate([
-            timestampLabel.leadingAnchor.constraint(equalTo: layoutMarginsGuide.leadingAnchor),
-            timestampLabel.trailingAnchor.constraint(equalTo: layoutMarginsGuide.trailingAnchor),
-            timestampLabel.topAnchor.constraint(equalTo: layoutMarginsGuide.topAnchor),
-            timestampLabel.bottomAnchor.constraint(equalTo: layoutMarginsGuide.bottomAnchor)
+            timestampLabel.leadingAnchor.constraint(equalTo: leadingAnchor),
+            timestampLabel.trailingAnchor.constraint(equalTo: trailingAnchor),
+            timestampLabel.topAnchor.constraint(equalTo: topAnchor),
+            timestampLabel.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
 }
@@ -223,7 +225,7 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
 
 ## How to inject created subclass via UIConfig
 
-`UIConfig<ExtraData>.default` is used to inject custom UI component types. 
+`UIConfig<ExtraData>.default` is used to inject custom UI component types.
 
 Once the new type is injected it will is used instead of base UI component.
 
@@ -251,7 +253,7 @@ For example, this user really loves ducks and has bad time without them.
 ![User sad without duck](sad_duck.png)
 
 Let's help him, by showing 🦆 near message view if it contains "duck" word.
-To achive this we would subclass `ChatMessageContentView` 
+To achive this we would subclass `ChatMessageContentView`
 ```swift
 class DuckBubbleView<ExtraData: ExtraDataTypes>: ChatMessageContentView<ExtraData> {
     lazy var duckView: UILabel = {
@@ -291,4 +293,3 @@ Now to teach `StreamChatUI` sdk to use our 🦆 view, pass it inside `UIConfig`
 UIConfig<DefaultExtraData>.default.messageList.messageContentView = DuckBubbleView.self
 ```
 ![User now happy with duck](happy_duck.png)
-
