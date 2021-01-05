@@ -181,47 +181,53 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
 | ------------- | ------------- |
 | ![No author mood](change-layout-mood-no.png)  | ![Author mood on](change-layout-mood-on.png)  |
 
-### How to change the spacing and/or relative subviews arrangement for the UI component
+Once the custom subclass is implemented, it should be injected via `UIConfig` so it is used instead of base UI component.
+> Refer to [How to inject created subclass via UIConfig](https://github.com/GetStream/stream-chat-swift/wiki/UI-Cheat-Sheet#how-to-inject-created-subclass-via-uiconfig) chapter for more information.
 
+### How to subviews relative arrangement/delete subview from the UI component
+
+Imagine you are not satisfied with some UI component default layout and you're looking for how to exclude a particular subview OR change relative subviews arrangement.
+
+Let's see how it can be done by the `ChatMessageInteractiveAttachmentView` example:
+| Default layout  | Updated layout |
+| ------------- | ------------- |
+| ![InteractiveAttachmentView-before](change-layout-cow-before.png)  | ![InteractiveAttachmentView-after](change-layout-cow-after.png)  |
+
+As you see, in the `updated layout`:
+* action buttons are arranged vertically;
+* there is no GIF title label.
+
+The code-snippet that does the job:
 ```swift
 // 1. Create custom UI component subclass.
-class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
+class InteractiveAttachmentView: ChatMessageInteractiveAttachmentView<MyExtraData> {
     // 2. Override `setUpLayout` and provide custom subviews arrangement.
-    override func setUpLayout() {
-        // Change subviews arrangement.
-        stack.addArrangedSubview(timestampLabel)
-        stack.addArrangedSubview(currentUserVisabilityIndicator)
-        addSubview(stack)
+    override open func setUpLayout() {
+        // 3. Add only `preview` and `actionsStackView`.
+        addSubview(preview)
+        addSubview(actionsStackView)
 
-        // Pin container to layout margins instead of edges.
+        // 4. Make the action buttons stack vertical.
+        actionsStackView.axis = .vertical
+
+        // 5. Set up the necessary constraints.
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: layoutMarginsGuide.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: layoutMarginsGuide.trailingAnchor),
-            stack.topAnchor.constraint(equalTo: layoutMarginsGuide.topAnchor),
-            stack.bottomAnchor.constraint(equalTo: layoutMarginsGuide.bottomAnchor)
+            preview.leadingAnchor.constraint(equalTo: layoutMarginsGuide.leadingAnchor),
+            preview.trailingAnchor.constraint(equalTo: layoutMarginsGuide.trailingAnchor),
+            preview.topAnchor.constraint(equalTo: layoutMarginsGuide.topAnchor),
+            preview.heightAnchor.constraint(equalTo: preview.widthAnchor),
+
+            actionsStackView.topAnchor.constraint(equalTo: preview.bottomAnchor),
+            actionsStackView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            actionsStackView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            actionsStackView.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
 }
 ```
 
-### How to exclude existed subview from the UI component
-
-```swift
-// 1. Create custom UI component subclass.
-class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
-    // 2. Override `setUpLayout`.
-    override func setUpLayout() {
-        // Ignore `super.setUpLayout()` implementation and provide the brand new one
-        // that adds only `timestampLabel` to UI-component view hierarchy.
-        NSLayoutConstraint.activate([
-            timestampLabel.leadingAnchor.constraint(equalTo: leadingAnchor),
-            timestampLabel.trailingAnchor.constraint(equalTo: trailingAnchor),
-            timestampLabel.topAnchor.constraint(equalTo: topAnchor),
-            timestampLabel.bottomAnchor.constraint(equalTo: bottomAnchor)
-        ])
-    }
-}
-```
+Once the custom subclass is implemented it should be injected via `UIConfig` so it is used instead of base UI component.
+> Refer to [How to inject created subclass via UIConfig](https://github.com/GetStream/stream-chat-swift/wiki/UI-Cheat-Sheet#how-to-inject-created-subclass-via-uiconfig) chapter for more information.
 
 ## How to inject created subclass via UIConfig
 
@@ -236,11 +242,11 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     // Override point for customization after application launch.
 
     UIConfig<MyExtraData>
-        .default
-        .messageList
-        .messageContentSubviews
-        .attachmentSubviews
-        .giphyBadgeView = MyGiphyBadge.self
+      .default
+      .messageList
+      .messageContentSubviews
+      .attachmentSubviews
+      .interactiveAttachmentView = InteractiveAttachmentView.self
 
     return true
 }
