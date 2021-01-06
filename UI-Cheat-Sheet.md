@@ -3,7 +3,18 @@ This cheat sheet provides additional information on how to use `StreamChatUI` SD
 
 #### Summary
 
-TBD
+* [Setup](#setup)
+  * [Integrating with `StreamChat`](#integrating-with-streamchat)
+    * [Displaying the list of Channels](#displaying-the-list-of-channels)
+    * [Displaying a single chat (Channel)](#displaying-a-single-chat-channel)
+* [Customizing Views](#customizing-views)
+  * [Changing Main Color](#changing-main-color)
+  * [Changing Appearance](#changing-appearance)
+  * [Changing Layout](#changing-layout)
+  * [How to add a new subview to the UI component](#how-to-add-a-new-subview-to-the-ui-component)
+  * [How to subviews relative arrangement/delete subview from the UI component](#how-to-subviews-relative-arrangementdelete-subview-from-the-ui-component)
+
+
 
 ---
 
@@ -139,7 +150,9 @@ All the customizations can be done in **3** steps:
 2. Override `setUpLayout` and apply custom layout
 3. Inject created subclass via `UIConfig`
 
-### How to add a new subview to the UI component
+#### Subclassing Components
+
+##### Adding a new subview to the UI component
 
 This type of customization is especially useful when working with custom extra-data. Whenever custom extra data contains the information that should be shown inside the UI component, it can be subclassed and extended with the new subview.
 > Read more about `ExtraData` [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
@@ -184,9 +197,9 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
 Once the custom subclass is implemented, it should be injected via `UIConfig` so it is used instead of base UI component.
 > Refer to [How to inject created subclass via UIConfig](https://github.com/GetStream/stream-chat-swift/wiki/UI-Cheat-Sheet#how-to-inject-created-subclass-via-uiconfig) chapter for more information.
 
-### How to subviews relative arrangement/delete subview from the UI component
+##### Changing component subview's relative arrangement, or removing subview
 
-Imagine you are not satisfied with some UI component default layout and you're looking for how to exclude a particular subview OR change relative subviews arrangement.
+Imagine you are not satisfied with some UI component default layout and you're looking for how to exclude a particular subview or change relative subviews arrangement.
 
 Let's see how it can be done by the `ChatMessageInteractiveAttachmentView` example:
 | Default layout  | Updated layout |
@@ -229,7 +242,8 @@ class InteractiveAttachmentView: ChatMessageInteractiveAttachmentView<MyExtraDat
 Once the custom subclass is implemented it should be injected via `UIConfig` so it is used instead of base UI component.
 > Refer to [How to inject created subclass via UIConfig](https://github.com/GetStream/stream-chat-swift/wiki/UI-Cheat-Sheet#how-to-inject-created-subclass-via-uiconfig) chapter for more information.
 
-## How to inject created subclass via UIConfig
+#### Injecting Custom Subclass
+You can change UI behavior or add new elements by subclassing  `StreamChatUI` views and injecting them in `UIConfig`.
 
 `UIConfig<ExtraData>.default` is used to inject custom UI component types.
 
@@ -251,9 +265,6 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
-
-### Injecting Custom Subclass
-You can change UI behavior or add new elements by subclassing  `StreamChatUI` views and injecting them in `UIConfig`.
 
 For example, this user really loves ducks and has bad time without them.
 ![User sad without duck](sad_duck.png)
@@ -299,3 +310,4 @@ Now to teach `StreamChatUI` sdk to use our 🦆 view, pass it inside `UIConfig`
 UIConfig<DefaultExtraData>.default.messageList.messageContentView = DuckBubbleView.self
 ```
 ![User now happy with duck](happy_duck.png)
+
