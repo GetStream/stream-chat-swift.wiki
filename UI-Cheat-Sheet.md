@@ -11,9 +11,10 @@ This cheat sheet provides additional information on how to use `StreamChatUI` SD
   * [Changing Main Color](#changing-main-color)
   * [Changing Appearance](#changing-appearance)
   * [Changing Layout](#changing-layout)
-  * [How to add a new subview to the UI component](#how-to-add-a-new-subview-to-the-ui-component)
-  * [How to subviews relative arrangement/delete subview from the UI component](#how-to-subviews-relative-arrangementdelete-subview-from-the-ui-component)
-
+    * [Subclassing Components](#subclassing-components)
+      * [Adding a new subview to the UI component](#adding-a-new-subview-to-the-ui-component)
+      * [Changing component subview's relative arrangement, or removing subview](#changing-component-subviews-relative-arrangement-or-removing-subview)
+    * [Injecting Custom Subclass](#injecting-custom-subclass)
 
 
 ---
@@ -195,7 +196,7 @@ class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
 | ![No author mood](change-layout-mood-no.png)  | ![Author mood on](change-layout-mood-on.png)  |
 
 Once the custom subclass is implemented, it should be injected via `UIConfig` so it is used instead of base UI component.
-> Refer to [How to inject created subclass via UIConfig](https://github.com/GetStream/stream-chat-swift/wiki/UI-Cheat-Sheet#how-to-inject-created-subclass-via-uiconfig) chapter for more information.
+> Refer to [Injecting Custom Subclass](#injecting-custom-subclass) chapter below for more information.
 
 ##### Changing component subview's relative arrangement, or removing subview
 
@@ -240,7 +241,7 @@ class InteractiveAttachmentView: ChatMessageInteractiveAttachmentView<MyExtraDat
 ```
 
 Once the custom subclass is implemented it should be injected via `UIConfig` so it is used instead of base UI component.
-> Refer to [How to inject created subclass via UIConfig](https://github.com/GetStream/stream-chat-swift/wiki/UI-Cheat-Sheet#how-to-inject-created-subclass-via-uiconfig) chapter for more information.
+> Refer to [Injecting Custom Subclass](#injecting-custom-subclass) chapter below for more information.
 
 #### Injecting Custom Subclass
 You can change UI behavior or add new elements by subclassing  `StreamChatUI` views and injecting them in `UIConfig`.
