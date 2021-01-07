@@ -162,7 +162,7 @@ chatClient.currentUserController().connect { error in
 class ChannelListViewController: UIViewController {
 
     let channelListController = chatClient.channelListController(
-       query: ChannelListQuery(filter: .in("members", [chatClient.currentUserId]))
+       query: ChannelListQuery(filter: .containMembers(userIds: [chatClient.currentUserId]))
     )
 
     override func viewDidLoad() {
@@ -200,7 +200,7 @@ extension ChannelListViewController: ChatChannelListControllerDelegate {
 class ChannelsViewController: UIViewController {
 
     let channelListController = chatClient.channelListController(
-       query: ChannelListQuery(filter: .in("members", [chatClient.currentUserId]))
+       query: ChannelListQuery(filter: .containMembers(userIds: [chatClient.currentUserId]))
     )
 
     private var cancellables: Set<AnyCancellable> = []
@@ -256,7 +256,7 @@ struct ChannelListView: View {
 // Usage
 
 let channelListController = chatClient.channelListController(
-    query: ChannelListQuery(filter: .in("members", [chatClient.currentUserId]))
+    query: ChannelListQuery(filter: .containMembers(userIds: [chatClient.currentUserId]))
 )
 
 let view = ChannelListView(channelListController: channelListController)
