@@ -84,40 +84,36 @@ For the absolute majority of use cases, an app needs one instance of the `Client
 
 ### Setting the current user
 
-```swift
-let currentUserId: UserId = "add the real user Id here"
-let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(string: "StarWars.com/Luke.jpeg")) 
-let accessToken: Token = "user-specific token"
+A valid StreamChat `token` is all you need to properly set your current app user as the current user of `ChatClient`. This token can't be created locally and it must be provided by your backend.
 
-chatClient.currentUserController()
-    .setUser(userId: currentUserId, userExtraData: extraData, token: token) { error in 
-       if error == nil {
-           // user successfully set
-       }
-    }
+`ChatClient` uses `TokenProvider` to fetch the token of the currently logged in user from you. There are several types of `TokenProvider`s you can choose from:
+
+```swift
+/// A token provider accepting closure as a parameter. This is most likely the provider you want to use in you production app.
+chatClient.tokenProvider = .closure { apiId, completion in 
+  let token = ... // Obtain the chat token from your system
+  completion(token)
+}
+
+/// A token provider for anonymous users. You'd use this provider to simulate logging out of the current user.
+chatClient.tokenProvider = .anonymous
+
+/// A token provider for a guest user with the specific <id> and name.
+chatClient.tokenProvider = .guest(userId: <id>, name: "Luke", imageURL: nil)
+
+/// A token provider returning the hardcoded token
+chatClient.tokenProvider = .static(<token>)
+
+/// A token provider that can be used for development. Development tokens are not validated by the servers.
+chatClient.tokenProvider = .development
 ```
 
-
-If you want to set the current user as an **anonymous user**:
+When the currently logged-in user of the app changes, or when you assign a new token provider to `ChatClient`, you should tell `ChatClient` to reload its current user:
 
 ```swift
-chatClient.currentUserController().setAnonymousUser()
-```
-
-
-If you want to set the current user as a **guest user**:
-```swift
-let currentUserId: UserId = "add the real user Id here"
-let extraData = NameAndImageExtraData(name: "Luke Skywalker", imageURL: URL(string: "StarWars.com/Luke.jpeg")) 
-
-// a guest user doesn't need an access token
-
-chatClient.currentUserController()
-    .setGuestUser(userId: currentUserId, userExtraData: extraData) { error in 
-       if error == nil {
-           // user successfully set
-       }
-    }
+/// Gets a new token from `TokenProvider` and if the new user id differs from the current one, 
+/// reloads the data and reconnects with the new user.
+chatClient.currentUserController.reloadUserIfNeeded()
 ```
 
 
