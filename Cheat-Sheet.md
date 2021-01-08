@@ -113,7 +113,7 @@ When the currently logged-in user of the app changes, or when you assign a new t
 ```swift
 /// Gets a new token from `TokenProvider` and if the new user id differs from the current one, 
 /// reloads the data and reconnects with the new user.
-chatClient.currentUserController.reloadUserIfNeeded()
+chatClient.currentUserController().reloadUserIfNeeded()
 ```
 
 
@@ -147,6 +147,23 @@ chatClient.currentUserController().connect { error in
     }
 }
 ```
+
+### Understanding `ChatClient` Connection
+
+`ChatClient` exposes its `ConnectionStatus` via `ConnectionController`. This is the typical order of these statuses for the normal scenario:
+
+**`.initialized`** - The `ChatClient` has been created but the connection hasn't been established yet.
+
+
+
+
+
+
+### Controllign `ChatClient` Connection Manually
+
+
+Be default, `ChatClient` 
+
 
 ## Channel List
 
