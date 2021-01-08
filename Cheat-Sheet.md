@@ -105,7 +105,7 @@ chatClient.tokenProvider = .guest(userId: <id>, name: "Luke", imageURL: nil)
 chatClient.tokenProvider = .static(<token>)
 
 /// A token provider that can be used for development. Development tokens are not validated by the servers.
-chatClient.tokenProvider = .development
+chatClient.tokenProvider = .development(userId: <id>)
 ```
 
 When the currently logged-in user of the app changes, or when you assign a new token provider to `ChatClient`, you should tell `ChatClient` to reload its current user:
