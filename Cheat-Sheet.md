@@ -89,13 +89,15 @@ A valid StreamChat `token` is all you need to properly set your current app user
 `ChatClient` uses `TokenProvider` to fetch the token of the currently logged in user from you. There are several types of `TokenProvider`s you can choose from:
 
 ```swift
-/// A token provider accepting closure as a parameter. This is most likely the provider you want to use in you production app.
+/// A token provider accepting a closure as a parameter. This is most likely the provider you 
+/// want to use in your production app.
 chatClient.tokenProvider = .closure { chatClient, completion in 
   let token = ... // Obtain the chat token from your system
   completion(token)
 }
 
-/// A token provider for anonymous users. You'd use this provider to simulate logging out of the current user.
+/// A token provider for anonymous users. You'd use this provider to simulate logging 
+/// out of the current user.
 chatClient.tokenProvider = .anonymous
 
 /// A token provider for a guest user with the specific <id> and name.
