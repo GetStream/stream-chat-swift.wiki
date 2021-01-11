@@ -90,7 +90,7 @@ A valid StreamChat `token` is all you need to properly set your current app user
 
 ```swift
 /// A token provider accepting closure as a parameter. This is most likely the provider you want to use in you production app.
-chatClient.tokenProvider = .closure { apiId, completion in 
+chatClient.tokenProvider = .closure { chatClient, completion in 
   let token = ... // Obtain the chat token from your system
   completion(token)
 }
