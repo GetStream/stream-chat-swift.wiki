@@ -96,8 +96,8 @@ chatClient.tokenProvider = .closure { chatClient, completion in
   completion(token)
 }
 
-/// A token provider for anonymous users. You'd use this provider to simulate logging 
-/// out of the current user.
+/// A token provider for anonymous users. You'd use this provider for situations when no
+/// specific user is logged in.
 chatClient.tokenProvider = .anonymous
 
 /// A token provider for a guest user with the specific <id> and name.
