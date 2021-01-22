@@ -44,7 +44,7 @@ extension ChatClient {
     static let shared: ChatClient = {
         let config = ChatClientConfig(apiKey: APIKey("qk4nn7rpcn75"))
         return ChatClient(config: config, tokenProvider: .closure { chatClient, completion in
-            let token = ... // get the StreamChat token for the current user
+            let token = ... // Provide the StreamChat token for the current user
             completion(.success(token))
         })
     }()
