@@ -62,7 +62,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) Bool {
         let config = ChatClientConfig(apiKey: APIKey("qk4nn7rpcn75"))
-        let chatClient = ChatClient(config: config)
+        let chatClient = ChatClient(config: config, tokenProvider: .closure { chatClient, completion in
+            let token = ... // Provide the StreamChat token for the current user
+            completion(.success(token))
+        })
         
         let rootViewController = YourMainViewController(chatClient: chatClient)
         
@@ -134,7 +137,8 @@ You can destroy all references to the `Client` instance once you don't need it. 
 
 - or **Setting the current user as anonymous**
 ```swift
-chatClient.currentUserController().setAnonymousUser()
+chatClient.tokenProvider = .anonymous
+chatClient.currentUserController().reloadUserIfNeeded()
 ```
 
 
