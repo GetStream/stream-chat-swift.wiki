@@ -157,23 +157,6 @@ chatClient.currentUserController().connect { error in
 }
 ```
 
-### Understanding `ChatClient` Connection
-
-`ChatClient` exposes its `ConnectionStatus` via `ConnectionController`. This is the typical order of these statuses for the normal scenario:
-
-**`.initialized`** - The `ChatClient` has been created but the connection hasn't been established yet.
-
-
-
-
-
-
-### Controllign `ChatClient` Connection Manually
-
-
-Be default, `ChatClient` 
-
-
 ## Channel List
 
 ### Getting the Channels with the Current User as Member
