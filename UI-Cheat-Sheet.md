@@ -36,9 +36,8 @@ Displaying the list of Channels a user belongs to can be summarized in 5 steps:
 - Set your user to login (outlined [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#setting-the-current-user))
 - Create the `ChatChannelListVC`:
 ```swift
-let channelList = ChatChannelListVC<DefaultExtraData>()
+let channelList = ChatChannelListVC()
 ```
-> For explanation about what `DefaultExtraData` is, check [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
 - Pass a `ChatChannelListController` instance to `channelList`:
 ```swift
 let channelListController = chatClient
@@ -74,9 +73,8 @@ If we want to display a single chat, we can do so as:
 - Set your user to login (outlined [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#setting-the-current-user))
 - Create the `ChatChannelVC` instance:
 ```swift
-let chatChannelVC = ChatChannelVC<DefaultExtraData>()
+let chatChannelVC = ChatChannelVC()
 ```
-> For explanation about what `DefaultExtraData` is, check [here](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet#working-with-extra-data)
 - Pass a `ChatChannelController` instance to `chatChannelVC`:
 ```swift
 let channelController = chatClient.channelController(for: .init(type: .messaging, id: "general"))
@@ -121,7 +119,7 @@ For example, this is the default appearance of the list of channels:
 
 We can easily change the appearance of the channel list items using the `defaultAppearance` API:
 ```swift
-var uiConfig = UIConfig<DefaultExtraData>.default
+var uiConfig = UIConfig.default
 uiConfig.channelList.channelListItemView.defaultAppearance.addRule {
     $0.backgroundColor = UIColor.yellow.withAlphaComponent(0.2)
     $0.titleLabel.textColor = .darkGray
@@ -168,7 +166,7 @@ struct MyExtraData: ExtraDataTypes {
 }
 
 // 1. Create custom UI component subclass.
-class MyChatMessageMetadataView: ChatMessageMetadataView<MyExtraData> {
+class MyChatMessageMetadataView: _ChatMessageMetadataView<MyExtraData> {
 
     // 2. Declare new subview.
     let moodLabel = UILabel()
@@ -214,7 +212,7 @@ As you see, in the `updated layout`:
 The code-snippet that does the job:
 ```swift
 // 1. Create custom UI component subclass.
-class InteractiveAttachmentView: ChatMessageInteractiveAttachmentView<MyExtraData> {
+class InteractiveAttachmentView: ChatMessageInteractiveAttachmentView {
     // 2. Override `setUpLayout` and provide custom subviews arrangement.
     override open func setUpLayout() {
         // 3. Add only `preview` and `actionsStackView`.
@@ -240,15 +238,15 @@ class InteractiveAttachmentView: ChatMessageInteractiveAttachmentView<MyExtraDat
 }
 ```
 
-Once the custom subclass is implemented it should be injected via `UIConfig` so it is used instead of base UI component.
+Once the custom subclass is implemented it should be injected via `UIConfig` so it is used instead of the base UI component.
 > Refer to [Injecting Custom Subclass](#injecting-custom-subclass) chapter below for more information.
 
 #### Injecting Custom Subclass
 You can change UI behavior or add new elements by subclassing  `StreamChatUI` views and injecting them in `UIConfig`.
 
-`UIConfig<ExtraData>.default` is used to inject custom UI component types.
+`UIConfig.default` is used to inject custom UI component types.
 
-Once the new type is injected it will is used instead of base UI component.
+Once the new type is injected it will is used instead of the base UI component.
 
 In most cases the type injection should be done once and the `application(_, didFinishLaunchingWithOptions)` is the right place for it:
 
@@ -256,8 +254,7 @@ In most cases the type injection should be done once and the `application(_, did
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // Override point for customization after application launch.
 
-    UIConfig<MyExtraData>
-      .default
+    UIConfig.default
       .messageList
       .messageContentSubviews
       .attachmentSubviews
@@ -267,13 +264,13 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-For example, this user really loves ducks and has bad time without them.
+For example, this user really loves ducks and has a bad time without them.
 ![User sad without duck](sad_duck.png)
 
 Let's help him, by showing 🦆 near message view if it contains "duck" word.
 To achive this we would subclass `ChatMessageContentView`
 ```swift
-class DuckBubbleView<ExtraData: ExtraDataTypes>: ChatMessageContentView<ExtraData> {
+class DuckBubbleView: ChatMessageContentView {
     lazy var duckView: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -308,7 +305,7 @@ class DuckBubbleView<ExtraData: ExtraDataTypes>: ChatMessageContentView<ExtraDat
 
 Now to teach `StreamChatUI` sdk to use our 🦆 view, pass it inside `UIConfig`
 ```swift
-UIConfig<DefaultExtraData>.default.messageList.messageContentView = DuckBubbleView.self
+UIConfig.default.messageList.messageContentView = DuckBubbleView.self
 ```
 ![User now happy with duck](happy_duck.png)
 
