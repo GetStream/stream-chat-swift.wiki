@@ -570,13 +570,21 @@ The extra data types are defined using the `ExtraDataTypes` protocol the `ChatCl
 
 ```swift
 public protocol ExtraDataTypes {
-    associatedtype User: UserExtraData = NameAndImageExtraData
+    /// An extra data type for `ChatUser`.
+    associatedtype User: UserExtraData = NoExtraData
+    
+    /// An extra data type for `ChatMessage`.
     associatedtype Message: MessageExtraData = NoExtraData
-    associatedtype Channel: ChannelExtraData = NameAndImageExtraData
+    
+    /// An extra data type for `ChatChannel`.
+    associatedtype Channel: ChannelExtraData = NoExtraData
+    
+    /// An extra data type for `ChatMessageReaction`.
+    associatedtype MessageReaction: MessageReactionExtraData = NoExtraData
+    
+    /// An extra data type for `ChatMessageAttachment`.
+    associatedtype Attachment: AttachmentExtraData = NoExtraData
 }
-
-/// A concrete implementation of `ExtraDataTypes` with the default values.
-public struct DefaultExtraDataTypes: ExtraDataTypes {}
 
 class _ChatClient<ExtraData: ExtraDataTypes> { ... }
 
@@ -586,13 +594,13 @@ To make working with generic types more convenient, we expose several typealiase
 
 ```swift
 /// A convenience typealias for `ChatClient` with the default data types.
-public typealias ChatClient = _ChatClient<DefaultDataTypes>
+public typealias ChatClient = _ChatClient<NoExtraData>
 
 /// A convenience typealias for `ChatUser` with the default data types.
-public typealias ChatUser = _ChatUser<DefaultDataTypes.User>
+public typealias ChatUser = _ChatUser<NoExtraData>
 
 /// A convenience typealias for `ChatChannel` with the default data types.
-public typealias ChatChannel = _Chatchannel<DefaultDataTypes>
+public typealias ChatChannel = _Chatchannel<NoExtraData>
 
 ...
 
@@ -608,7 +616,7 @@ public typealias ChatChannel = _Chatchannel<DefaultDataTypes>
 
 Changing the default extra data types with your custom types is easy and takes a couple of easy steps.
 
-For example, let's say you want to replace the default `NameAndImageExtraData` of `ChatChannel` with your custom `NameAndColorExtraData`:
+For example, let's say you want to replace the default `NoExtraData` of `ChatChannel` with your custom `NameAndColorExtraData`:
 
 **1. Define your custom Channel extra data type**
 
@@ -645,7 +653,7 @@ You should define the convenience typealiases in the module where you use `Strea
 import StreamChat
 
 // Change this typealias to your custom data types
-typealias CustomExtraDataTypes = 👉 Your_Custom_Data_Type_Here 👈
+typealias CustomExtraDataTypes = MyCustomExtraData // 👈 Your_Custom_Data_Type_Here 👈
 
 typealias ChatClient = _ChatClient<CustomExtraDataTypes>
 
