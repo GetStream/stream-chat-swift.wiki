@@ -540,9 +540,11 @@ This behavior makes it possible to update your UI with the updated message immed
 class MyChannelViewController: UIViewController {
     let controller = ChannelController(cid: <id of the channel>)
 
-    func sendMessage(text: String) {
-        // This method creates a new message locally with the `localState == .pendingSend`
-        controller.createNewMessage(text: text)
+    func editMessage(message: ChatMessage, text: String) {
+        let messageController = controller.client.messageController(cid: <id of the channel>, messageId: message.id)
+
+        // This method updates a message locally with the `localState == .pendingSync`
+        messageController.editMessage(text: text)
     }
 
     // Example handling for Message local state:
