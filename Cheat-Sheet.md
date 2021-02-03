@@ -673,6 +673,20 @@ typealias ChatMessageController = _ChatMessageController<CustomExtraDataTypes>
 
 ```
 
+#### **Important**
+
+Extra data is embedded directly to the root object, not nested under any `extraData` object.
+
+So if you have such a Channel object:
+```
+{
+  'id': ....,
+  // all other default fields
+  'color': 'red'
+}
+```
+You'd use the `MyCustomExtraData` defined above.
+
 ## Under the Hood
 
 This section contains additional information about the SDK, which might help you use it best. However, you don't need to know such details for most use cases to use it in your project successfully.
