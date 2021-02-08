@@ -8,6 +8,7 @@ This cheat sheet provides additional information on how to use `StreamChatUI` SD
     * [Displaying the list of Channels](#displaying-the-list-of-channels)
     * [Displaying a single chat (Channel)](#displaying-a-single-chat-channel)
 * [Customizing Views](#customizing-views)
+  * [View Lifecycle Methods](#view-lifecycle-methods)
   * [Changing Main Color](#changing-main-color)
   * [Changing Appearance](#changing-appearance)
   * [Changing Layout](#changing-layout)
@@ -61,11 +62,11 @@ UIView.transition(with: view.window!,
                     self.view.window?.rootViewController = navigation
                   })
 ```
-> Using a `UINavigationController` is not required but strongly recommended. If you don't want to use a Navigation Controller, you'd need to subcass `ChatChannelListRouter`, override `func openChat` and implement your logic for showing the chat. This is explained [here](link-to-UIConfig-part).
+> Using a `UINavigationController` is not required but strongly recommended. If you don't want to use a Navigation Controller, you'd need to subclass `ChatChannelListRouter`, override `func openChat` and implement your logic for showing the chat. This is explained [here](link-to-UIConfig-part).
 
 `ChatChannelListController` will take care of opening individual channels from this point.
 
-To reiterate, the process is similar for nearly all UI components `StreamChatUI` SDK provides: create the component, inject the necessary `StreamChat` controller and use it.
+To reiterate, the process is similar for nearly all UI components `StreamChatUI` SDK provides: create the component, inject the necessary `StreamChat` controller, and use it.
 
 #### Displaying a single chat (Channel)
 If we want to display a single chat, we can do so as:
@@ -80,7 +81,7 @@ let chatChannelVC = ChatChannelVC()
 let channelController = chatClient.channelController(for: .init(type: .messaging, id: "general"))
 chatChannelVC.channelController = channelController
 ```
-> If the passed Channel does not exist on backend, it will be created after VC is presented.
+> If the passed Channel does not exist on the backend, it will be created after VC is presented.
 - Present `chatChannelVC`:
 ```swift
 // Your logic for presenting `chatChannelVC`, for example:
@@ -89,6 +90,28 @@ show(chatChannelVC, sender: self)
 
 
 ## Customizing views
+
+### View Lifecycle Methods
+
+To make subclassing and customization simple, almost all view components in `StreamChatUI` has the following set of lifecycle methods:
+
+```swift
+/// Main point of customization for the view functionality. It's called zero or one time(s) during the view's
+/// lifetime. Calling super implementation is required.
+func setUp()
+
+/// Main point of customization for the view appearance. It's called zero or one time(s) during the view's
+/// lifetime. The default implementation of this method is empty so calling `super` is usually not needed.
+func setUpAppearance()
+
+/// Main point of customization for the view layout. It's called zero or one time(s) during the view's
+/// lifetime. Calling super is recommended but not required if you provide a complete layout for all subviews.
+func setUpLayout()
+
+/// Main point of customization for the view appearance. It's called every time view's content changes.
+/// Calling super is recommended but not required if you update the content of all subviews of the view.
+func updateContent()
+```
 
 ### Changing Main Color
 
