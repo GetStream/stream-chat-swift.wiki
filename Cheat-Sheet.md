@@ -291,8 +291,8 @@ class ChannelViewController: UIViewController {
    }
 }
 
-extension ChannelViewController: ChannelControllerDelegate { 
-    func channelController(_ channelController: ChannelController, didUpdateMessages changes: [ListChange<Message>]) {
+extension ChannelViewController: ChatChannelControllerDelegate { 
+    func channelController(_ channelController: ChatChannelController, didUpdateMessages changes: [ListChange<ChatMessage>]) {
         // For example, you can animate the changes in UITableView
         tableView.beginUpdates()
         
@@ -347,9 +347,9 @@ class ChannelViewController: UIViewController {
 
 // View definition
 struct ChannelView: View {
-    @ObservedObject var channelController: ChannelController.ObservableObject
+    @ObservedObject var channelController: ChatChannelController.ObservableObject
 
-    init(channelController: ChannelController) {
+    init(channelController: ChatChannelController) {
         self.channelController = channelController.observableObject
     }
 
