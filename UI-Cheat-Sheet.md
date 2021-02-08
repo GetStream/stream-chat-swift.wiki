@@ -45,7 +45,7 @@ let channelListController = chatClient
     .channelListController(
         query: ChannelListQuery(
             filter: .containMembers(
-                userIds: [chatClient.currentUserId]
+                userIds: [chatClient.currentUserId!]
             )
         )
     )
