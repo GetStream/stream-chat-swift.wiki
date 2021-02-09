@@ -10,7 +10,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
     * [Setting the current user](#setting-the-current-user)
     * [Logging out](#logging-out)
 * [Connection](#connection)
-    * [Observing connection changes](#observing-connection)
+    * [Observing connection changes](#observing-connection-changes)
 * [Channel List](#channel-list)
     * [Getting the Channels with the Current User as Member](#getting-the-channels-with-the-current-user-as-member)
 * [Channel](#channel)
