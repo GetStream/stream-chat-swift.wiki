@@ -238,7 +238,7 @@ struct LoggedInUserView: View {
          case .connected:
              Text("Connected")
          case .disconnected, .disconnecting:
-             Text("Connected")
+             Text("Disconnected")
          case .connecting, .initialized:
              Text("Connecting")
          }
