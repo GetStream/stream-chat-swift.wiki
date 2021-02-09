@@ -9,7 +9,7 @@ Used for operations related to the current user, like setting the current user, 
 &nbsp;
 
 #### `ChatConnectionController`
-Used for observing a connection status of the system or handling the connection manually.
+Used for observing a connection status of the system and handling the connection manually if `config.shouldConnectAutomatically` is set to false.
 
 *Typical usage:* connection status banner (connecting/connected), ...
 
