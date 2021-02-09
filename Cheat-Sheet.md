@@ -9,6 +9,8 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [User](#user)
     * [Setting the current user](#setting-the-current-user)
     * [Logging out](#logging-out)
+* [Connection](#connection)
+    * [Observing connection changes](#observing-connection)
 * [Channel List](#channel-list)
     * [Getting the Channels with the Current User as Member](#getting-the-channels-with-the-current-user-as-member)
 * [Channel](#channel)
@@ -123,6 +125,11 @@ When the currently logged-in user of the app changes, or when you assign a new t
 /// reloads the data and reconnects with the new user.
 chatClient.currentUserController().reloadUserIfNeeded()
 ```
+
+
+## Connection
+
+### Observing connection changes
 
 
 ### Logging out
