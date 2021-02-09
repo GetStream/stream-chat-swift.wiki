@@ -162,8 +162,44 @@ chatClient.connectionController().connect { error in
 
 ## Connection
 ### Handling the connection manually
+If `config.shouldConnectAutomatically` is set to `false` the establishment of a web-socket connection has to be done manually via `connect/disconnect` in `ChatConnectionController`, otherwise this is done automatically in the `CurrentUserController` when setting the current user.
+
+```swift
+chatClient.connectionController().connect { error in 
+    if error == nil {
+       // connection successful
+    }
+}
+// disconnecting
+chatClient.connectionController().disconnect()
+```
+
 ### Observing connection changes
 
+- **Using UIKit and Delegates**
+
+```swift
+class LoggedInUserViewController: UIViewController {
+    ...
+    override func viewDidLoad() {
+       super.viewDidLoad()
+       chatClient.connectionController.delegate = self
+    }
+}
+
+extension LoggedInUserViewController: ChatConnectionControllerDelegate {
+    func connectionController(_ controller: ChatConnectionController, didUpdateConnectionStatus status: ConnectionStatus) {
+        switch status {
+        case .connected:
+            onlineIndicatorView.tintColor = .green
+        case .disconnected, .disconnecting,  .initialized:
+            onlineIndicatorView.tintColor = .red
+        case .connecting:
+            break
+        }
+    }
+}
+```
 
 ## Channel List
 
