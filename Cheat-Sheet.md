@@ -201,6 +201,52 @@ extension LoggedInUserViewController: ChatConnectionControllerDelegate {
 }
 ```
 
+- **Using UIKit and Combine**
+
+```swift
+class LoggedInUserViewController: UIViewController {
+    
+private var cancellables: Set<AnyCancellable> = []
+
+    override func viewDidLoad() {
+       super.viewDidLoad()
+
+        chatClient
+             .connectionController
+             .channelsChangesPublisher
+             .receive(on: RunLoop.main)
+             .sink { [weak self] state in
+                // state changed
+             }
+             .store(in: &cancellables)
+    }
+}
+```
+
+- **Using SwiftUI and Combine**
+
+```swift
+struct LoggedInUserView: View {
+    @ObservedObject var connection: ChatConnectionController.ObservableObject
+
+    init(connectionController: ChatConnectionController) {
+        self.connection = connectionController.observableObject
+    }
+
+    var body: some View {
+        switch connection.connectionStatus {
+         case .connected:
+             Text("Connected")
+         case .disconnected, .disconnecting:
+             Text("Connected")
+         case .connecting, .initialized:
+             Text("Connecting")
+         }
+        .navigationBarTitle("Logged In User")
+    }
+}
+```
+
 ## Channel List
 
 ### Getting the Channels with the Current User as Member
