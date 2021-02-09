@@ -126,12 +126,6 @@ When the currently logged-in user of the app changes, or when you assign a new t
 chatClient.currentUserController().reloadUserIfNeeded()
 ```
 
-
-## Connection
-
-### Observing connection changes
-
-
 ### Logging out
 
 It's impossible to log out a user because the `Client` instance must always have a user assigned. 
@@ -163,6 +157,12 @@ chatClient.connectionController().connect { error in
     }
 }
 ```
+
+
+## Connection
+
+### Observing connection changes
+
 
 ## Channel List
 
