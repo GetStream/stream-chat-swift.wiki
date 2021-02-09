@@ -146,11 +146,11 @@ chatClient.currentUserController().reloadUserIfNeeded()
 
 This method makes the `Client` instance stop receiving any updates from the server. You can later reconnect without having to set the current user again.
 ```swift
-chatClient.currentUserController().disconnect()
+chatClient.connectionController().disconnect()
 
 // when you want to reconnect
 
-chatClient.currentUserController().connect { error in 
+chatClient.connectionController().connect { error in 
     if error == nil {
        // connection successful
     }
