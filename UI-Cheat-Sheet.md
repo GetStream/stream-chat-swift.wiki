@@ -1,6 +1,8 @@
 
 This cheat sheet provides additional information on how to use `StreamChatUI` SDK. It offers rich code snippets, detailed explanations, and commentary on the provided solutions.
 
+Some features explained here are in beta release only and will be marked with "**🅱️ Beta only**"
+
 #### Summary
 
 * [Setup](#setup)
@@ -62,7 +64,7 @@ UIView.transition(with: view.window!,
                     self.view.window?.rootViewController = navigation
                   })
 ```
-> Using a `UINavigationController` is not required but strongly recommended. If you don't want to use a Navigation Controller, you'd need to subclass `ChatChannelListRouter`, override `func openChat` and implement your logic for showing the chat. This is explained [here](link-to-UIConfig-part).
+> **- 🅱️ Beta only -** Using a `UINavigationController` is not required but strongly recommended. If you don't want to use a Navigation Controller, you'd need to subclass `ChatChannelListRouter`, override `func openChat` and implement your logic for showing the chat. This is explained [here](link-to-UIConfig-part).
 
 `ChatChannelListController` will take care of opening individual channels from this point.
 
@@ -92,6 +94,8 @@ show(chatChannelVC, sender: self)
 ## Customizing views
 
 ### View Lifecycle Methods
+
+**- 🅱️ Beta only -**
 
 To make subclassing and customization simple, almost all view components in `StreamChatUI` has the following set of lifecycle methods:
 
@@ -134,6 +138,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 ### Changing Appearance
 
+**- 🅱️ Beta only -**
+
 `StreamChatUI` offers a simple way of customizing the default appearance of almost every UI element using the `DefaultAppearance` protocol. Elements conforming to this protocol expose the `defaultAppearance` property which allows adding custom appearance rules.
 
 For example, this is the default appearance of the list of channels:
@@ -162,6 +168,8 @@ uiConfig.channelList.channelListItemSubviews.unreadCountView.defaultAppearance.a
 
 ### Changing Layout
 
+**- 🅱️ Beta only -**
+
 It is possible to adjust/customize the layout of any UI component in the following ways:
 * add a new subview
 * remove the existed subview
@@ -173,6 +181,8 @@ All the customizations can be done in **3** steps:
 3. Inject created subclass via `UIConfig`
 
 #### Subclassing Components
+
+This whole section is **- 🅱️ Beta only -**
 
 ##### Adding a new subview to the UI component
 
