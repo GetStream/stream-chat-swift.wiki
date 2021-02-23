@@ -13,5 +13,3 @@
 # Migration
 - [[Migrating from 1.x and 2.x]]
 
-# Development
-- [[Writing stable unit tests checklist]]
