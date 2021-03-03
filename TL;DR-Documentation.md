@@ -1,35 +1,55 @@
-### All you need to know about StreamChat iOS SDK in 10 simple bullet points:
+#### You don't have time and you want to start using StreamChat Swift SDKs ASAP? 
 
-1. **The SDK consists of two separate frameworks:** 
+Here's all you absolutely need to know about our SDKs in 10 short bullet points:
+
+<p>&nbsp;</p>
+
+## 1. The SDK consists of two separate frameworks
 
 - `StreamChat` is the low-level client that provides the main chat functionality including offline storage and optimistic updates. You can use it directly in case you want to build your own UI layer for the chat.
 
 - `StreamChatUI` is the `UIKit` and `SwiftUI` framework that provides the complete set of reusable and customizable UI components for the common chat experience in iOS apps. It uses `StreamChat` under the hood. Unless your UI is completely different from the common industry standard, you should be able to customize the built-in components to match your needs.
 
-2. **The `StreamChat` framework has a very simple structure and consists mainly of just three types of components:**
+<p>&nbsp;</p>
 
-- `ChatClient` is the center point of the SDK. It represents the Stream Chat. For the absolute majority of the use cases, you will need just a single instance of `ChatClient` in your app.
+## 2. The `StreamChat` framework has just three main types of components
 
-- `Controller`s are lightweight and disposable objects that allow you to interact with objects in the chat system. See point 4 for more info.
+- `ChatClient` is the center point of the SDK. It represents the Stream Chat service. For the absolute majority of the use cases, you will need just a single instance of `ChatClient` in your app.
+
+- `xxxxxxController` objects are lightweight and disposable objects that allow you to interact with entities in the chat system. All controllers are created using a `ChatClient` object. See point 4 for more info about controllers.
 
 - Model objects like `ChatUser`, `ChatChannel`, `ChatMessage`, etc. are lightweight immutable snapshots of the underlying chat objects at the given time.
 
-3. **The most typical interaction with the `StreamChat` framework can be described as:**
-    1. Create the `ChatClient` object and keep a reference to it - most likely when your app starts:
-    2. Ask the `ChatClient` for a controller to the entity you're interested in:
-    3. Use the controller to modify the underlying entity or get the latest model snapshot of the object and update the UI with it.
+<p>&nbsp;</p>
 
-4. **Controllers can have a very short lifespan and can be used for simple mutations like:**
+## 3. The most typical interaction with the `StreamChat` framework
 
+The most typical interaction you will have with the `StreamChat` framework can be described as:
+
+1. Create the `ChatClient` object and keep a reference to it - most likely when your app starts.
+2. Ask the `ChatClient` for a controller to the entity you're interested in.
+3. Use the controller to modify the underlying entity or get the latest model snapshot of the object and update the UI with it.
+
+<p>&nbsp;</p>
+
+## 4. Controllers can have a very short lifespan and can be used for simple mutations
+
+Controllers were designed as lightweight disposable objects. You can quickly create them, perform a mutation on the underlying entity, and throw them away:
 ```swift
 chatClient
   .channelController(for: <ChannelId>)
   .createNewMessage(text: "My first message")
 ```
 
-5. **Controllers can be also used for continuous observations of the given object.** You can also choose the preferred way you want to be notified about the changes:
+<p>&nbsp;</p>
 
-a) delegates
+## 5. Controllers can be used for continuous observations of the given object
+
+Controllers can also act as entity observers and monitor changes of the represented entity. There's no limitation in terms of how many controllers can observe the same entity.
+
+You can choose the preferred way you want to be notified about the changes:
+
+**a) Using delegates**:
 
 ```swift
 let channelController = chatClient.channelController(for: <ChannelId>)
@@ -40,11 +60,11 @@ func channelController(
   _ channelController: ChatChannelController,
   didUpdateChannel channel: EntityChange<ChatChannel>
 ) {
-	self.title = channel.name
+  self.title = channel.name
 }
 ```
 
-      b) `Combine` publishers
+**b) Using `Combine` publishers**:
 
 ```swift
 let channelController = chatClient.channelController(for: <ChannelId>)
@@ -56,20 +76,30 @@ channelController
     .store(in: &cancellables)
 ```
 
-      b) Or you can use the controllers directly in `SwiftUI` as observable objects
+**c) Or you can use a controller directly in `SwiftUI` as `@ObservedObject`**:
 
 ```swift
 struct ChannelView: View {
-    @StateObject var channelController: ChatChannelController.ObservableObject
+    @ObservedObject var channelController: ChatChannelController.ObservableObject
     var body: some View {
         Text(channelController.channel.name)
     }
 }
 ```
 
-6.   `**StreamChatUI` components respect the open-by-default rule**. It's possible to change and adjust almost everything regarding their appearance and functionality.
+<p>&nbsp;</p>
 
-The basic customization can be done via the `UIConfig` struct:
+## 6. **StreamChatUI** components respect the open-by-default rule
+
+It's possible to change and adjust almost everything regarding the UI components' appearance and functionality.
+
+**The components respect the `tintColor` of their current view hierarchy:**
+
+| default `tintColor`  | `tintColor = .systemPink` |
+| ------------- | ------------- |
+| ![Chat UI with default tint color](blue-tint.png)  | ![Chat UI with pink tint color](pink-tint.png)  |
+
+**The basic customization can be done via the `UIConfig` struct:**
 
 ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8c92e3e6-ee45-4005-9f7b-dff0fafd167a/Screen_Shot_2021-02-26_at_18.57.52.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8c92e3e6-ee45-4005-9f7b-dff0fafd167a/Screen_Shot_2021-02-26_at_18.57.52.png)
 
