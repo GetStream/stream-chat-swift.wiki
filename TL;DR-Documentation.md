@@ -89,15 +89,21 @@ struct ChannelView: View {
 
 <p>&nbsp;</p>
 
-## 6. **StreamChatUI** components respect the open-by-default rule
+## 6. **StreamChatUI** components behave similarly to native UIKit components
 
-It's possible to change and adjust almost everything regarding the UI components' appearance and functionality.
-
-**The components respect the `tintColor` of their current view hierarchy:**
+**They respect the `tintColor` of their current view hierarchy:**
 
 | default `tintColor`  | `tintColor = .systemPink` |
 | ------------- | ------------- |
 | ![Chat UI with default tint color](blue-tint.png)  | ![Chat UI with pink tint color](pink-tint.png)  |
+
+**They support light/dark user interface style:**
+
+| `userInterfaceStyle: .light`  | `userInterfaceStyle: .dark` |
+| ------------- | ------------- |
+|  ![Chat UI with light user interface style](user-interface-style-light.png)  | ![Chat UI with dark user interface style](user-interface-style-light.png)  |
+
+
 
 **The basic customization can be done via the `UIConfig` struct:**
 
