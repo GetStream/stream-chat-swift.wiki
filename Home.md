@@ -1,8 +1,16 @@
-# `StreamChat` Documentation
+### [TL;DR Documentation](https://github.com/GetStream/stream-chat-swift/wiki/TLDR-Documentation)
+
+When you don't have time and you want to start ASAP, check out our TL;DR documentation. It contains all you need to know about StreamChat Swift SDKs in 10 short bullet points.
+
+<p>&nbsp;</p>
+
+---
+
+### **StreamChat** Documentation
 
 **⚠️ Important:** `StreamChat` is a low-level client for the Stream chat service and is meant to be used when you want to build a fully custom UI. For the majority of common use cases, using `StreamChatUI` is preferable.
 
-### Quick links:
+#### Quick links:
 
 - [**Cheat Sheet**](https://github.com/GetStream/stream-chat-swift/wiki/Cheat-Sheet) Real-world code examples showcasing the usage of the SDK.
 - [**Controller Overview**](https://github.com/GetStream/stream-chat-swift/wiki/Controllers-Overview) This page contains a list of all available controllers within StreamChat, including their short description and typical use-cases.
@@ -10,9 +18,9 @@
 
 <p>&nbsp;</p>
 
-# `StreamChatUI` Documentation
+### **StreamChatUI** Documentation
 
-### Quick links:
+#### Quick links:
 
 - [[UI Cheat Sheet]] Real-world code examples showcasing the usage of the SDK.
 - [[UI Components Overview]] This page contains a list of all available UI components within StreamChatUI, including their short description and typical use-cases.
