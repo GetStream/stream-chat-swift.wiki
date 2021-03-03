@@ -101,7 +101,7 @@ struct ChannelView: View {
 
 | `userInterfaceStyle: .light`  | `userInterfaceStyle: .dark` |
 | ------------- | ------------- |
-|  ![Chat UI with light user interface style](user-interface-style-light.png)  | ![Chat UI with dark user interface style](user-interface-style-light.png)  |
+|  ![Chat UI with light user interface style](user-interface-style-light.png)  | ![Chat UI with dark user interface style](user-interface-style-dark.png)  |
 
 
 
