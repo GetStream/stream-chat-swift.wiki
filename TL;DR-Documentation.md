@@ -115,7 +115,7 @@ struct ChannelView: View {
 
 <p>&nbsp;</p>
 
-## 7. You can inject your custom `StreamChatUI` component subclass into the framework
+## 7. You can inject your custom `StreamChatUI` component subclass into the framework (🅱️ Beta only)
 
 You can replace all `StreamChatUI` components with your custom subclasses using the `UIConfig` object. It doesn't matter how deep in the hierarchy the component lives:
 
@@ -138,13 +138,13 @@ UIConfig.default.avatarView = RectangleAvatarView.self
 
 <p>&nbsp;</p>
 
-## 8.  The default `StreamChatUI` components' layout uses low-priority constraints
+## 8.  The default `StreamChatUI` components' layout uses low-priority constraints (🅱️ Beta only)
 
 TBD
 
 <p>&nbsp;</p>
 
-## 9. First-class SwiftUI integration
+## 9. First-class SwiftUI integration (TBD)
 
 TBD
 
