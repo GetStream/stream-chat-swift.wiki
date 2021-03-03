@@ -114,9 +114,10 @@ struct ChannelView: View {
 |  ![Chat UI with small content size category](content-size-small.png)  | ![Chat UI with extra larga content size category](content-size-extra-large.png)  |
 
 <p>&nbsp;</p>
-## 7. You can inject your custom `StreamChatUI` component subclass to the framework
 
-It doesn't matter how deep in the hierarchy the components lives. You can replace also all `StreamChatUI` with your custom subclasses using the `UIConfig` object:
+## 7. You can inject your custom `StreamChatUI` component subclass into the framework
+
+You can replace all `StreamChatUI` components with your custom subclasses using the `UIConfig` object. It doesn't matter how deep in the hierarchy the component lives:
 
 ```swift
 // Your custom subclass that changes the behavior of avatars
