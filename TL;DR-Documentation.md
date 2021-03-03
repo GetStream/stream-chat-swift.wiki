@@ -136,12 +136,20 @@ UIConfig.default.avatarView = RectangleAvatarView.self
 | ------------- | ------------- |
 |  ![Chat UI with default avatar view](default-avatars.png)  | ![Chat UI with custom rect avatar view](rect-avatars.png)  |
 
+<p>&nbsp;</p>
 
- no matter how deep in the hierarchy the class is used** using the `UIConfig` struct:
-`UIConfig.default.messageList.reactionView = MyCustomReactionViewSubclass.self`
+## 8.  The default `StreamChatUI` components' layout uses low-priority constraints
 
-8.   **The default layout of `StreamChatUI` components if defined using auto-layout constraints with the priority of `900`.** This makes it easy in your subclasses to modify the existing layout by adding just the minimal set of constraints with a higher priority. In case you need to change the layout completely, don't call `super.setUpLayout()` in your subclass and provide the full layout yourself.
+TBD
 
-9.   **The components of `StreamChatUI` behave almost the same behavior as native UIKit components.** They respect `tintColor` and `layoutMargins`, they react to dynamic font size changes, and they support the dark mode out of the box.
+<p>&nbsp;</p>
 
-10.   **The whole SDK is fully open sourced on GitHub** and in case you need it, you can always see the what's happening inside. This makes the debugging and bug fixing much easier.
+## 9. First-class SwiftUI integration
+
+TBD
+
+<p>&nbsp;</p>
+
+## 10. The SDKs are developed in public on GitHub
+
+You always have full access to the sources of the SDKs. In case you need it, you can always see what's happening inside. This makes debugging and bug fixing much easier.
