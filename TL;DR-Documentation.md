@@ -113,12 +113,30 @@ struct ChannelView: View {
 | ------------- | ------------- |
 |  ![Chat UI with small content size category](content-size-small.png)  | ![Chat UI with extra larga content size category](content-size-extra-large.png)  |
 
+<p>&nbsp;</p>
+## 7. You can inject your custom `StreamChatUI` component subclass to the framework
 
-**The basic customization can be done via the `UIConfig` struct:**
+It doesn't matter how deep in the hierarchy the components lives. You can replace also all `StreamChatUI` with your custom subclasses using the `UIConfig` object:
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8c92e3e6-ee45-4005-9f7b-dff0fafd167a/Screen_Shot_2021-02-26_at_18.57.52.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8c92e3e6-ee45-4005-9f7b-dff0fafd167a/Screen_Shot_2021-02-26_at_18.57.52.png)
+```swift
+// Your custom subclass that changes the behavior of avatars
+class RectangleAvatarView: ChatAvatarView { 
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        imageView.layer.cornerRadius = 2
+    }
+}
 
-7.   **You can easily inject a `StreamChatUI` component subclass to the framework no matter how deep in the hierarchy the class is used** using the `UIConfig` struct:
+// Register it with `UIConfig`
+UIConfig.default.avatarView = RectangleAvatarView.self
+```
+
+| default `ChatAvatarView`  | custom `RectangleAvatarView ` |
+| ------------- | ------------- |
+|  ![Chat UI with default avatar view](default-avatars.png)  | ![Chat UI with custom rect avatar view](rect-avatars.png)  |
+
+
+ no matter how deep in the hierarchy the class is used** using the `UIConfig` struct:
 `UIConfig.default.messageList.reactionView = MyCustomReactionViewSubclass.self`
 
 8.   **The default layout of `StreamChatUI` components if defined using auto-layout constraints with the priority of `900`.** This makes it easy in your subclasses to modify the existing layout by adding just the minimal set of constraints with a higher priority. In case you need to change the layout completely, don't call `super.setUpLayout()` in your subclass and provide the full layout yourself.
