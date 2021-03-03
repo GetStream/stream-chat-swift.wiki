@@ -1,5 +1,7 @@
 # [[Home]]
 
+[[TL;DR Documentation]]
+
 # StreamChat
 - [[Cheat Sheet]]
 - [[Controllers Overview]]
