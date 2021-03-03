@@ -97,12 +97,21 @@ struct ChannelView: View {
 | ------------- | ------------- |
 | ![Chat UI with default tint color](blue-tint.png)  | ![Chat UI with pink tint color](pink-tint.png)  |
 
+<p>&nbsp;</p>
+
 **They support light/dark user interface style:**
 
-| `userInterfaceStyle: .light`  | `userInterfaceStyle: .dark` |
+| `userInterfaceStyle = .light`  | `userInterfaceStyle = .dark` |
 | ------------- | ------------- |
 |  ![Chat UI with light user interface style](user-interface-style-light.png)  | ![Chat UI with dark user interface style](user-interface-style-dark.png)  |
 
+<p>&nbsp;</p>
+
+**They support dynamic content size categories:**
+
+| `preferredContentSizeCategory = .small`  | `preferredContentSizeCategory = .extraLarge` |
+| ------------- | ------------- |
+|  ![Chat UI with small content size category](content-size-small.png)  | ![Chat UI with extra larga content size category](content-size-extra-large.png)  |
 
 
 **The basic customization can be done via the `UIConfig` struct:**
