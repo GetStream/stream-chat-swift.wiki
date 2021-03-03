@@ -1,4 +1,4 @@
-### [TL;DR Documentation](https://github.com/GetStream/stream-chat-swift/wiki/TL%3BDR-Documentation)
+### 💡 [TL;DR Documentation](https://github.com/GetStream/stream-chat-swift/wiki/TL%3BDR-Documentation)
 
 When you don't have time and you want to start ASAP, check out our TL;DR documentation. It contains all you need to know about StreamChat Swift SDKs in 10 short bullet points.
 
