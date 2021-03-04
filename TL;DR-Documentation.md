@@ -71,8 +71,9 @@ let channelController = chatClient.channelController(for: <ChannelId>)
 
 channelController
     .channelChangePublisher
-    .map { $0.item.name }
-    .assign(to: &self.title)
+    .map(\.item)
+    .map(\.name)
+    .assign(to: \.title, on: self)
     .store(in: &cancellables)
 ```
 
